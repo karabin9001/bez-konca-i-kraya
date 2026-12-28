@@ -6,7 +6,7 @@
 <title>Без конца и края</title>
 <meta name="description" content="Новогодняя игра про дорогу. Старая красная Кочка везёт Снегурочку к Деду Морозу.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>document.documentElement.classList.add('dm')</script>
+<script>document.documentElement.classList.add('dm');function PVT(s){const u=s.getAttribute('src'),k=+(/[?&]p=(\d)/.exec(u)||[0,0])[1];if(k<5)document.write('<script src="'+u.replace(/[?&]p=\d/,'')+(/\?v=/.test(u)?'&':'?')+'p='+(k+1)+'" onerror="PVT(this)"><\/script>')}</script>
 <style id="zdcss">
 /* «Дрифт на площади» на заставке: то же место и вид, что в меню демки (.plo, demka.js). Отдельно от #zcss: его переписывает start44/stik/razm.py */
 #zast #zw #zgo{grid-area:3/3/4/4}#zast.bad #zw #zgo{grid-area:3/3/5/4}#zast.bad #zdr{visibility:hidden}
@@ -211,7 +211,7 @@ body.touch:is(.cmd,.nt) #radio{visibility:hidden!important}
 <i id="zpl"></i><div id="zds"><canvas id="zcv" aria-hidden="true"></canvas><p id="zt"><b id="zs">Считаю дорогу</b><span id="zkm">осталось 9&nbsp;100&nbsp;км</span></p><div id="zp" role="progressbar" aria-label="Загрузка" aria-valuemin="0" aria-valuemax="100"><i id="zf"><i></i></i></div></div>
 <button type="button" id="zgo">Поехали</button><div id="zqt"><p id="zl" role="status"></p></div></div></div>
 <script>window.ZVES="demka.js 54,legko.js 3,sheid.js 9,scan/data.js 1010,scan/vani.js 1343,scan/forest.js 346,zima.js 4,base.js 30,kolei.js 13,world.js 65,dvor_put.js 4,weather.js 15,purga.js 17,car.js 61,vani_vid.js 39,korma.js 23,nakl.js 50,nakl_ris.js 67,launch.js 2,svet.js 15,post.js 20,smaz.js 13,scan/shest.js 472,shest.js 9,autos.js 104,sculpt.js 71,props.js 133,radio.js 136,tracks.js 11,events.js 15,drift.js 7,drift_zac.js 20,driftmode.js 30,nitro.js 15,scan/izba_a.js 1886,scan/izba_b.js 2476,scan/izba_c.js 1871,izba.js 9,vill.js 2,place.js 10,tuneparts.js 50,neon.js 9,garage.js 15,scan/ded.js 3123,moroz.js 42,nyprops.js 41,ny.js 33,party.js 12,story.js 31,scan/god.js 3334,dino.js 51,sani.js 32,scan/sneg.js 1489,sneg.js 73,scan/geroi.js 884,driver.js 35,scan/lyudi.js 1068,lyudi.js 15,ride.js 5,lamps.js 6,teach.js 9,help.js 36,calm.js 14,intro.js 13,noty.js 24,avar_zap.js 13,combo.js 6,super.js 9,notes.js 25,clash.js 67,ryk.js 1,epic.js 46,gifts.js 41,fury.js 5,pole.js 15,field.js 44,trial.js 105,snow.js 44,yamy.js 28,square.js 67,dvor_dom.js 24,dinast.js 6,dvor.js 42,dvor_shest.js 47,dvor_dps.js 51,dvor_post.js 26,rgb.js 8,muz.js 20,offroad.js 47,flip.js 6,msg.js 10,voice.js 9,mirror.js 8,kino.js 7,kucha.js 16,scan/dom.js 918,wall_vid.js 47,wall.js 51,roads.js 19,lom.js 34,duelo.js 4,final.js 23,scan/koleso.js 346,koleso.js 11,azs.js 60,scan/masterskaya.js 526,masterskaya.js 10,pit.js 49,zav.js 22,dal.js 34,plavno.js 37,zem.js 20,scan/krylo.js 551,krylo.js 17,scan/boy_mod.js 880,boy_mod.js 22,poly_zem.js 55,poly.js 79,poly_tr.js 11,poly_pog.js 29,poly_boy.js 135,hrust.js 11,magnitola.js 41,pribory.js 11,spidometr.js 35,game.js 66,knopki.js 51,drift_krut.js 22"</script>
-<script src="zastavka.js?v=ed88894b" onerror="document.getElementById('zast').remove()"></script>
+<script src="zastavka.js?v=ed88894bp" onerror="document.getElementById('zast').remove()"></script>
 <!--/ЗАСТАВКА-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <canvas id="c"></canvas>
@@ -253,73 +253,73 @@ body.touch:is(.cmd,.nt) #radio{visibility:hidden!important}
 <section class="panel" id="garage" hidden><h2>Гараж</h2><div id="gstat" aria-label="Характеристики"></div><div id="gbody"></div><div class="row" id="gact"><button class="go" id="ggo">Поехали</button><button class="alt" id="gback">В меню</button></div></section>
 <section class="panel" id="end" hidden><h2 id="verdict"></h2><p id="far"></p><p id="say"></p><div id="res"></div><button class="go" id="again">Попробовать ещё раз</button><div class="row"><button id="plz2">Дрифт на площади</button><button id="gar2">Гараж</button><button id="hom2">Выйти в главное меню</button><button id="bsnd2">Звук вкл</button></div></section>
 <section class="panel" id="pause" hidden><h2>Пауза</h2><p>Владивосток подождёт.</p><button class="go" id="resume">Продолжить</button><div class="row"><button id="restart">Начать сначала</button><button id="plz3">Дрифт на площади</button><button id="gar3">Гараж</button><button id="hom3">Выйти в главное меню</button></div><p class="keys kfly">← →: крен, держишь: бочка. ↓ нос вверх, ↑ нос вниз (I: наоборот). W газ, S тише. Shift или W дважды и держать: форсаж. A D: плавный поворот. Дважды ← или →: быстрая бочка. Пробел: мандарины. E или Enter: подарок в трубу. F: характер самолёта. C: камера. R: сразу к ленте.</p><fieldset class="fs"><legend>Зацеп</legend><div class="seg" id="sg2"></div></fieldset><fieldset class="fs"><legend>Физика</legend><div class="seg" id="pf2"></div></fieldset><fieldset class="fs"><legend>Дрифт</legend><div class="seg" id="dr2"></div><p id="dr2t"></p></fieldset><fieldset class="trk"></fieldset><button id="bq">Картинка</button><p class="keys krd">Держи Shift: нитро. Пробел с газом и рулём: занос. R: на дорогу. T: зацеп. F: физика.</p></section>
-<script src="demka.js?v=c3cdc687"></script>
-<script src="three.min.js"></script><script src="legko.js?v=29ffad10"></script><script src="sheid.js?v=6466511a"></script>
-<script src="scan/data.js?v=404ee05a"></script>
-<script src="scan/vani.js?v=6276ac44"></script>
-<script src="scan/forest.js?v=9fe2f8dd"></script>
-<script src="zima.js?v=1323d4ee"></script>
-<script src="base.js?v=80cbbe3b"></script>
-<script src="kolei.js?v=8f875e8a"></script><script src="world.js?v=8b1e3cfd"></script><script src="dvor_put.js?v=bbf81b74"></script>
-<script src="weather.js?v=d8e9f250"></script><script src="purga.js?v=3340147e"></script>
-<script src="car.js?v=b9c89be4"></script><script src="vani_vid.js?v=3ac29eb0"></script><script src="korma.js?v=25af6529"></script><script src="nakl.js?v=0da2162f"></script><script src="nakl_ris.js?v=0e9c900a"></script>
-<script src="launch.js?v=08f02a31"></script>
-<script src="svet.js?v=4a659792"></script><script src="post.js?v=aa92b7d2"></script><script src="smaz.js?v=7233675c"></script>
-<script src="scan/shest.js?v=6ab36072"></script><script src="shest.js?v=59c705d6"></script><script src="autos.js?v=2e079886"></script>
-<script src="sculpt.js?v=94465a55"></script>
-<script src="props.js?v=24190bd0"></script>
-<script src="radio.js?v=0ae5c5dc"></script>
-<script src="tracks.js?v=312ace2b"></script>
-<script src="events.js?v=91a11593"></script>
-<script src="drift.js?v=f8af7b26"></script>
-<script src="drift_zac.js?v=10c8c024"></script><script src="driftmode.js?v=c66d390a"></script>
-<script src="nitro.js?v=68c7c315"></script>
-<script src="scan/izba_a.js?v=bb8c6fd5"></script>
-<script src="scan/izba_b.js?v=e9a34ee5"></script>
-<script src="scan/izba_c.js?v=c67992e7"></script>
-<script src="izba.js?v=a05e044c"></script>
-<script src="vill.js?v=362ca814"></script>
-<script src="place.js?v=70d78003"></script>
-<script src="tuneparts.js?v=7b430d23"></script>
-<script src="neon.js?v=4f44fa77"></script>
-<script src="garage.js?v=bd6ab088"></script>
-<script src="scan/ded.js?v=1563e33a"></script>
-<script src="moroz.js?v=04ceb73d"></script>
-<script src="nyprops.js?v=6ed384b7"></script>
-<script src="ny.js?v=06b27849"></script>
-<script src="party.js?v=04ad6467"></script>
-<script src="story.js?v=a9d8309a"></script>
-<script src="scan/god.js?v=06152907"></script>
-<script src="dino.js?v=5ff2c588"></script>
-<script src="sani.js?v=896094eb"></script>
-<script src="scan/sneg.js?v=46c49fdc"></script>
-<script src="sneg.js?v=11b809c2"></script>
-<script src="scan/geroi.js?v=1a4bdb27"></script>
-<script src="driver.js?v=65d74680"></script><script src="scan/lyudi.js?v=84921543"></script><script src="lyudi.js?v=29a17b0d"></script>
-<script src="ride.js?v=be8917ec"></script>
-<script src="lamps.js?v=5abad092"></script>
-<script src="teach.js?v=22380151"></script>
-<script src="help.js?v=2ac4f34a"></script>
-<script src="calm.js?v=b980749b"></script>
-<script src="intro.js?v=2d750410"></script>
-<script src="noty.js?v=1e5d65c8"></script><script src="avar_zap.js?v=7a2c5664"></script>
-<script src="combo.js?v=23268214"></script>
-<script src="super.js?v=5baf87f5"></script>
-<script src="notes.js?v=a69dd184"></script>
-<script src="clash.js?v=82960ee7"></script>
-<script src="ryk.js?v=889828ca"></script>
-<script src="epic.js?v=71a8a10d"></script>
-<script src="gifts.js?v=0b7ae205"></script>
-<script src="fury.js?v=81a7ec0e"></script>
-<script src="pole.js?v=a287576a"></script>
-<script src="field.js?v=410681cc"></script>
-<script src="trial.js?v=31b1bf3b"></script>
-<script src="snow.js?v=3dcf5bd3"></script><script src="yamy.js?v=53800ebf"></script>
-<script src="square.js?v=72c942c8"></script><script src="dvor_dom.js?v=25cbd1fe"></script><script src="dinast.js?v=8e99e30b"></script><script src="dvor.js?v=ac0e335e"></script><script src="dvor_shest.js?v=a2f984ed"></script><script src="dvor_dps.js?v=40822aeb"></script><script src="dvor_post.js?v=914e595b"></script>
-<script src="rgb.js?v=3133b590"></script><script src="muz.js?v=d106c6ff"></script><script src="offroad.js?v=adf28f82"></script><script src="flip.js?v=03104067"></script><script src="msg.js?v=714aeb1b"></script><script src="voice.js?v=c224b9d3"></script><script src="mirror.js?v=3683a09c"></script><script src="kino.js?v=18b08470"></script><script src="kucha.js?v=a611b123"></script>
-<script src="scan/dom.js?v=5a8d81d2"></script><script src="wall_vid.js?v=f520eaf9"></script><script src="wall.js?v=8346b841"></script>
-<script src="roads.js?v=d4596507"></script><script src="lom.js?v=b11ea1e9"></script><script src="duelo.js?v=44de7845"></script><script src="final.js?v=0c68b04f"></script><script src="scan/koleso.js?v=98f28ac9"></script><script src="koleso.js?v=84beb727"></script>
-<script src="azs.js?v=66fcd80e"></script><script src="scan/masterskaya.js?v=188da8e6"></script><script src="masterskaya.js?v=55ef6161"></script><script src="pit.js?v=21d825f9"></script><script src="zav.js?v=e1f36f31"></script><script src="dal.js?v=269e4e45"></script><script src="plavno.js?v=0889388b"></script><script src="zem.js?v=370f18da"></script><script src="scan/krylo.js?v=0b131580"></script><script src="krylo.js?v=190323a6"></script><script src="scan/boy_mod.js?v=7cb1deb4"></script><script src="boy_mod.js?v=4730c88b"></script><script src="poly_zem.js?v=214f1162"></script><script src="poly.js?v=fe2ffdb0"></script><script src="poly_tr.js?v=3d92218e"></script><script src="poly_pog.js?v=14e91b7c"></script><script src="poly_boy.js?v=bfb49de0"></script>
-<script src="hrust.js?v=3889f623"></script><script src="magnitola.js?v=20f205d7"></script><script src="pribory.js?v=9b66c37c"></script><script src="spidometr.js?v=4a0adddd"></script><script src="game.js?v=387a111d"></script><script src="knopki.js?v=3c7f8642"></script><script src="drift_krut.js?v=daa5e13f"></script>
+<script src="demka.js?v=c3cdc687" onerror="PVT(this)"></script>
+<script src="three.min.js" onerror="PVT(this)"></script><script src="legko.js?v=29ffad10" onerror="PVT(this)"></script><script src="sheid.js?v=6466511a" onerror="PVT(this)"></script>
+<script src="scan/data.js?v=404ee05a" onerror="PVT(this)"></script>
+<script src="scan/vani.js?v=6276ac44" onerror="PVT(this)"></script>
+<script src="scan/forest.js?v=9fe2f8dd" onerror="PVT(this)"></script>
+<script src="zima.js?v=1323d4ee" onerror="PVT(this)"></script>
+<script src="base.js?v=80cbbe3b" onerror="PVT(this)"></script>
+<script src="kolei.js?v=8f875e8a" onerror="PVT(this)"></script><script src="world.js?v=8b1e3cfd" onerror="PVT(this)"></script><script src="dvor_put.js?v=bbf81b74" onerror="PVT(this)"></script>
+<script src="weather.js?v=d8e9f250" onerror="PVT(this)"></script><script src="purga.js?v=3340147e" onerror="PVT(this)"></script>
+<script src="car.js?v=b9c89be4" onerror="PVT(this)"></script><script src="vani_vid.js?v=3ac29eb0" onerror="PVT(this)"></script><script src="korma.js?v=25af6529" onerror="PVT(this)"></script><script src="nakl.js?v=0da2162f" onerror="PVT(this)"></script><script src="nakl_ris.js?v=0e9c900a" onerror="PVT(this)"></script>
+<script src="launch.js?v=08f02a31" onerror="PVT(this)"></script>
+<script src="svet.js?v=4a659792" onerror="PVT(this)"></script><script src="post.js?v=aa92b7d2" onerror="PVT(this)"></script><script src="smaz.js?v=7233675c" onerror="PVT(this)"></script>
+<script src="scan/shest.js?v=6ab36072" onerror="PVT(this)"></script><script src="shest.js?v=59c705d6" onerror="PVT(this)"></script><script src="autos.js?v=2e079886" onerror="PVT(this)"></script>
+<script src="sculpt.js?v=94465a55" onerror="PVT(this)"></script>
+<script src="props.js?v=24190bd0" onerror="PVT(this)"></script>
+<script src="radio.js?v=0ae5c5dc" onerror="PVT(this)"></script>
+<script src="tracks.js?v=312ace2b" onerror="PVT(this)"></script>
+<script src="events.js?v=91a11593" onerror="PVT(this)"></script>
+<script src="drift.js?v=f8af7b26" onerror="PVT(this)"></script>
+<script src="drift_zac.js?v=10c8c024" onerror="PVT(this)"></script><script src="driftmode.js?v=c66d390a" onerror="PVT(this)"></script>
+<script src="nitro.js?v=68c7c315" onerror="PVT(this)"></script>
+<script src="scan/izba_a.js?v=bb8c6fd5" onerror="PVT(this)"></script>
+<script src="scan/izba_b.js?v=e9a34ee5" onerror="PVT(this)"></script>
+<script src="scan/izba_c.js?v=c67992e7" onerror="PVT(this)"></script>
+<script src="izba.js?v=a05e044c" onerror="PVT(this)"></script>
+<script src="vill.js?v=362ca814" onerror="PVT(this)"></script>
+<script src="place.js?v=70d78003" onerror="PVT(this)"></script>
+<script src="tuneparts.js?v=7b430d23" onerror="PVT(this)"></script>
+<script src="neon.js?v=4f44fa77" onerror="PVT(this)"></script>
+<script src="garage.js?v=bd6ab088" onerror="PVT(this)"></script>
+<script src="scan/ded.js?v=1563e33a" onerror="PVT(this)"></script>
+<script src="moroz.js?v=04ceb73d" onerror="PVT(this)"></script>
+<script src="nyprops.js?v=6ed384b7" onerror="PVT(this)"></script>
+<script src="ny.js?v=06b27849" onerror="PVT(this)"></script>
+<script src="party.js?v=04ad6467" onerror="PVT(this)"></script>
+<script src="story.js?v=a9d8309a" onerror="PVT(this)"></script>
+<script src="scan/god.js?v=06152907" onerror="PVT(this)"></script>
+<script src="dino.js?v=5ff2c588" onerror="PVT(this)"></script>
+<script src="sani.js?v=896094eb" onerror="PVT(this)"></script>
+<script src="scan/sneg.js?v=46c49fdc" onerror="PVT(this)"></script>
+<script src="sneg.js?v=11b809c2" onerror="PVT(this)"></script>
+<script src="scan/geroi.js?v=1a4bdb27" onerror="PVT(this)"></script>
+<script src="driver.js?v=65d74680" onerror="PVT(this)"></script><script src="scan/lyudi.js?v=84921543" onerror="PVT(this)"></script><script src="lyudi.js?v=29a17b0d" onerror="PVT(this)"></script>
+<script src="ride.js?v=be8917ec" onerror="PVT(this)"></script>
+<script src="lamps.js?v=5abad092" onerror="PVT(this)"></script>
+<script src="teach.js?v=22380151" onerror="PVT(this)"></script>
+<script src="help.js?v=2ac4f34a" onerror="PVT(this)"></script>
+<script src="calm.js?v=b980749b" onerror="PVT(this)"></script>
+<script src="intro.js?v=2d750410" onerror="PVT(this)"></script>
+<script src="noty.js?v=1e5d65c8" onerror="PVT(this)"></script><script src="avar_zap.js?v=7a2c5664" onerror="PVT(this)"></script>
+<script src="combo.js?v=23268214" onerror="PVT(this)"></script>
+<script src="super.js?v=5baf87f5" onerror="PVT(this)"></script>
+<script src="notes.js?v=a69dd184" onerror="PVT(this)"></script>
+<script src="clash.js?v=82960ee7" onerror="PVT(this)"></script>
+<script src="ryk.js?v=889828ca" onerror="PVT(this)"></script>
+<script src="epic.js?v=71a8a10d" onerror="PVT(this)"></script>
+<script src="gifts.js?v=0b7ae205" onerror="PVT(this)"></script>
+<script src="fury.js?v=81a7ec0e" onerror="PVT(this)"></script>
+<script src="pole.js?v=a287576a" onerror="PVT(this)"></script>
+<script src="field.js?v=410681cc" onerror="PVT(this)"></script>
+<script src="trial.js?v=31b1bf3b" onerror="PVT(this)"></script>
+<script src="snow.js?v=3dcf5bd3" onerror="PVT(this)"></script><script src="yamy.js?v=53800ebf" onerror="PVT(this)"></script>
+<script src="square.js?v=72c942c8" onerror="PVT(this)"></script><script src="dvor_dom.js?v=25cbd1fe" onerror="PVT(this)"></script><script src="dinast.js?v=8e99e30b" onerror="PVT(this)"></script><script src="dvor.js?v=ac0e335e" onerror="PVT(this)"></script><script src="dvor_shest.js?v=a2f984ed" onerror="PVT(this)"></script><script src="dvor_dps.js?v=40822aeb" onerror="PVT(this)"></script><script src="dvor_post.js?v=914e595b" onerror="PVT(this)"></script>
+<script src="rgb.js?v=3133b590" onerror="PVT(this)"></script><script src="muz.js?v=d106c6ff" onerror="PVT(this)"></script><script src="offroad.js?v=adf28f82" onerror="PVT(this)"></script><script src="flip.js?v=03104067" onerror="PVT(this)"></script><script src="msg.js?v=714aeb1b" onerror="PVT(this)"></script><script src="voice.js?v=c224b9d3" onerror="PVT(this)"></script><script src="mirror.js?v=3683a09c" onerror="PVT(this)"></script><script src="kino.js?v=18b08470" onerror="PVT(this)"></script><script src="kucha.js?v=a611b123" onerror="PVT(this)"></script>
+<script src="scan/dom.js?v=5a8d81d2" onerror="PVT(this)"></script><script src="wall_vid.js?v=f520eaf9" onerror="PVT(this)"></script><script src="wall.js?v=8346b841" onerror="PVT(this)"></script>
+<script src="roads.js?v=d4596507" onerror="PVT(this)"></script><script src="lom.js?v=b11ea1e9" onerror="PVT(this)"></script><script src="duelo.js?v=44de7845" onerror="PVT(this)"></script><script src="final.js?v=0c68b04f" onerror="PVT(this)"></script><script src="scan/koleso.js?v=98f28ac9" onerror="PVT(this)"></script><script src="koleso.js?v=84beb727" onerror="PVT(this)"></script>
+<script src="azs.js?v=66fcd80e" onerror="PVT(this)"></script><script src="scan/masterskaya.js?v=188da8e6" onerror="PVT(this)"></script><script src="masterskaya.js?v=55ef6161" onerror="PVT(this)"></script><script src="pit.js?v=21d825f9" onerror="PVT(this)"></script><script src="zav.js?v=e1f36f31" onerror="PVT(this)"></script><script src="dal.js?v=269e4e45" onerror="PVT(this)"></script><script src="plavno.js?v=0889388b" onerror="PVT(this)"></script><script src="zem.js?v=370f18da" onerror="PVT(this)"></script><script src="scan/krylo.js?v=0b131580" onerror="PVT(this)"></script><script src="krylo.js?v=190323a6" onerror="PVT(this)"></script><script src="scan/boy_mod.js?v=7cb1deb4" onerror="PVT(this)"></script><script src="boy_mod.js?v=4730c88b" onerror="PVT(this)"></script><script src="poly_zem.js?v=214f1162" onerror="PVT(this)"></script><script src="poly.js?v=fe2ffdb0" onerror="PVT(this)"></script><script src="poly_tr.js?v=3d92218e" onerror="PVT(this)"></script><script src="poly_pog.js?v=14e91b7c" onerror="PVT(this)"></script><script src="poly_boy.js?v=bfb49de0" onerror="PVT(this)"></script>
+<script src="hrust.js?v=3889f623" onerror="PVT(this)"></script><script src="magnitola.js?v=20f205d7" onerror="PVT(this)"></script><script src="pribory.js?v=9b66c37c" onerror="PVT(this)"></script><script src="spidometr.js?v=4a0adddd" onerror="PVT(this)"></script><script src="game.js?v=387a111d" onerror="PVT(this)"></script><script src="knopki.js?v=3c7f8642" onerror="PVT(this)"></script><script src="drift_krut.js?v=daa5e13f" onerror="PVT(this)"></script>
 </body>
 </html>
