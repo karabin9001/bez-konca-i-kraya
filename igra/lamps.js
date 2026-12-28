@@ -1,0 +1,27 @@
+// Огни Кочки: отражатели фар, габариты, ореолы. Один меш на линзы, один на ореолы, весь свет в шейдере. window.LAMPS_
+window.LAMPS_=(()=>{
+const L={k:0,nk:1};let hal,len,U_,t0=0,bk=0;
+// линзы: [x,y,z, полуширина, полувысота, вид, наклон по x]; вид 0 фара, 1 габарит. Ореолы: [x,y,z, размер, смотрит вперёд 1 или назад -1, вид 0 фара, 1 габарит, 2 задний фонарь]
+const LEN=VANI?[[.563,.182,1.600,.086,.086,0],[-.563,.182,1.600,.086,.086,0],[.558,.354,1.6735,.107,.0265,1,-.0142],[-.558,.354,1.6735,.107,.0265,1,.0142]]:[[.571,.183,1.655,.094,.094,0],[-.571,.183,1.655,.094,.094,0],[.567,.360,1.692,.112,.034,1],[-.567,.360,1.692,.112,.034,1]];
+const HAL=[[.571,.183,1.70,.62,1,0],[-.571,.183,1.70,.62,1,0],[.60,.360,1.73,.26,1,1],[-.60,.360,1.73,.26,1,1],[VANI?.515:.47,.195,-1.87,.40,-1,2],[VANI?-.515:-.47,.195,-1.87,.40,-1,2]];
+function build(){U_={k:{value:0},nt:{value:0},br:{value:0},tl:{value:0},fd:{value:0},hi:{value:1}};
+  const quad=(l,n)=>{const P=[],Q=[],I=[],ix=[];l.forEach((e,i)=>{for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(e[0],e[1],e[2]+a*(e[6]||0));Q.push(a,b);I.push(...e.slice(3,6))}ix.push(i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('q',new THREE.Float32BufferAttribute(Q,2));g.setAttribute('I',new THREE.Float32BufferAttribute(I,n));g.setIndex(ix);return g};
+  // отражатель: нить, чаша с рёбрами, ободок. Выключен — тусклое зеркало
+  len=new THREE.Mesh(quad(LEN,3),new THREE.ShaderMaterial({uniforms:U_,side:THREE.DoubleSide,vertexShader:'attribute vec2 q;attribute vec3 I;varying vec2 v;varying float m;varying vec3 e;void main(){v=q;m=I.z;vec4 p=modelViewMatrix*vec4(position+vec3(q*I.xy,0.),1.);e=(inverse(mat3(modelViewMatrix))*p.xyz);gl_Position=projectionMatrix*p;}',
+    fragmentShader:'uniform float k,nt,hi;varying vec2 v;varying float m;varying vec3 e;void main(){vec3 c;float r=length(v);if(m<.5){if(r>1.)discard;vec3 E=normalize(-e);vec2 o=v+E.xy*.22;float R=length(o),fl=.5+.5*cos(v.x*34.),rb=.78+.22*fl;vec3 off=vec3(.10,.11,.12)*(.5+.9*smoothstep(.9,.2,R))*rb*(1.-.7*nt);float b=exp(-R*R*18.),bo=exp(-R*R*2.6)*rb;c=off+k*(vec3(1.,.90,.70)*(5.5*b+1.9*bo)+vec3(1.,.70,.36)*.75*rb*smoothstep(1.,.55,r));c*=1.-.6*smoothstep(.90,1.,r);}else{vec2 a=abs(v);float b=exp(-dot(v,v)*2.2);c=vec3(.16,.07,.02)*(1.-.7*nt)+k*vec3(1.,.42,.09)*(.42+1.7*b)*(.8+.2*cos(v.x*22.));}gl_FragColor=vec4(c,1.);}'}));
+  hal=new THREE.Mesh(quad(HAL,3),new THREE.ShaderMaterial({uniforms:U_,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:'attribute vec2 q;attribute vec3 I;uniform float k,nt,br,tl,fd,hi;varying vec2 v;varying vec3 c;varying float m;void main(){v=q;m=I.z;vec4 w=modelMatrix*vec4(position,1.);vec3 V=cameraPosition-w.xyz;float D=length(V);V/=D;vec3 F=normalize(mat3(modelMatrix)*vec3(0.,0.,I.y));float a=dot(F,V),s=I.x*(1.+min(D,60.)*.022),f=exp(-D*D*fd*fd);\n if(m<.5){f*=k*mix(.10,1.,nt)*(.30*smoothstep(-.22,.12,a)+.85*pow(max(a,0.),3.))*hi;c=vec3(1.,.80,.50);}else if(m<1.5){f*=k*mix(.05,.8,nt)*smoothstep(-.3,.3,a);c=vec3(1.,.42,.08);}else{f*=(tl*mix(.08,.42,nt)+br*mix(.35,1.05,nt))*smoothstep(-.12,.45,a);s*=1.+.35*br;c=vec3(1.,.055,.02);}\n c*=f;w.xyz+=V*min(.16,D*.3);vec4 p=viewMatrix*w;p.xy+=q*s*(f>.002?1.:0.);gl_Position=projectionMatrix*p;}',
+    fragmentShader:'varying vec2 v;varying vec3 c;varying float m;void main(){float r=length(v);if(r>1.)discard;float e=1.-r,g=e*e*(.16+.9*exp(-r*r*26.))+.10*e*e*e;if(m<.5){float a=atan(v.y,v.x);g+=e*e*.16*exp(-r*3.)*pow(abs(cos(a*3.+.5)),14.);g+=.20*exp(-abs(v.y)*42.)*e*e;}gl_FragColor=vec4(c*g,1.);}'}));
+  for(const m of[len,hal]){m.frustumCulled=false;car.g.add(m)}hal.renderOrder=5;len.renderOrder=0;L.u=U_;
+  // красное стекло сзади горит ярче прежнего, ночью видно и без тормоза
+  car.M.red.emissive.multiplyScalar(2.6);}
+L.step=()=>{if(!car.g||typeof scene==='undefined'||!scene)return;if(!U_)build();const c=car,dt=clamp(U.t.value-t0,0,.1);t0=U.t.value;const on=c.lights&&c.hp>0&&!dead?1:0,b=(c.brk>.4||c.rev)&&state==='play'?1:0;L.k+=(on-L.k)*(1-Math.exp(-dt*16));bk+=(b-bk)*(1-Math.exp(-dt*22));
+  U_.k.value=L.k;U_.tl.value=L.k;U_.br.value=bk;U_.nt.value=Math.max(WX.nt,.25*WX.dark);U_.fd.value=scene.fog.density*.55;const cab=camMode===2&&!INTRO.on&&(state==='play'||state==='pause'&&prev!=='menu');hal.visible=!cab;/* пауза за рулём — тоже за рулём, в заставке камера снаружи */
+  // четыре фары на багажнике приезжают вместе с люстрой: в новогоднем выпуске заводская Кочка начинает без них. Своё железо и обычный выпуск как были
+  if(c.roof&&typeof GARAGE!=="undefined"&&GARAGE.own){const q=GARAGE.cfg,b=GARAGE.P&&GARAGE.P.lampbar;c.roof.visible=!(NY.on&&!q.lampbar&&GARAGE.iron.every(k=>!GARAGE.own[k]));if(b)c.roof.position.copy(b.position)}
+  c.M.lamp.color.setRGB(.319,.319,.246).multiplyScalar(lerp(.12,1,L.k));
+  // обивка в свете плафона: снаружи салон не чёрная дыра, за рулём всё как было
+  c.fin.uCb.value.setRGB(.18,.096,.045).multiplyScalar(hal.visible?U_.nt.value*L.k:0);
+  // свой свет Кочки (NIV_GL в car.js): только ночью; под салютом, лазерами и переливом краски слабеет, из-за руля почти не нужен
+  const N=c.fin.uNv.value;N.set(L.nk*sst(.45,1,WX.nt)*(cab?.4:1)/(1+1.2*Math.max(0,hemi.intensity-.30))*(1-.6*Math.min(1,c.fin.uRg.value)),L.k*Math.min(1.2,TX_.light),bk*L.k,cab?1:0);c.M.plate.emissiveIntensity=.10*N.x*L.k;/* лампочка номера */c.fin.uNf.value.set(0,0,1).applyQuaternion(c.q)};
+return L})();

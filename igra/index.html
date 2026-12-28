@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2238%22 fill=%22%23c4161c%22/%3E%3Cg transform=%22translate(18 14) scale(.82)%22 fill=%22%23fff%22%3E%3Cpath d=%22M14 150L45 150A14.03 14.03 0 0 0 57.15 142.98L67.53 125.02A34.03 34.03 0 0 1 126.47 125.02L136.85 142.98A14.03 14.03 0 0 0 149 150L186 150A10 10 0 0 1 186 170L149 170A34.03 34.03 0 0 1 119.53 152.98L109.15 135.02A14.03 14.03 0 0 0 84.85 135.02L74.47 152.98A34.03 34.03 0 0 1 45 170L14 170A10 10 0 0 1 14 150Z M91 59A40 40 0 0 1 171 59A40 40 0 0 1 91 59Z M108.5 59A22.5 22.5 0 0 0 153.5 59A22.5 22.5 0 0 0 108.5 59Z M121.5 59A9.5 9.5 0 0 1 140.5 59A9.5 9.5 0 0 1 121.5 59Z M38 35.25L73 35.25A7.25 7.25 0 0 1 73 49.75L38 49.75A7.25 7.25 0 0 1 38 35.25Z M24 65.75L70 65.75A7.25 7.25 0 0 1 70 80.25L24 80.25A7.25 7.25 0 0 1 24 65.75Z%22/%3E%3C/g%3E%3C/svg%3E">
+<title>Без конца и края</title>
+<meta name="description" content="Новогодняя игра про дорогу. Старая красная Кочка везёт Снегурочку к Деду Морозу.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>document.documentElement.classList.add('dm')</script>
+<style id="zdcss">
+/* «Дрифт на площади» на заставке: то же место и вид, что в меню демки (.plo, demka.js). Отдельно от #zcss: его переписывает start44/stik/razm.py */
+#zast #zw #zgo{grid-area:3/3/4/4}#zast.bad #zw #zgo{grid-area:3/3/5/4}#zast.bad #zdr{visibility:hidden}
+#zast #zdr{grid-area:4/3;display:inline-flex;align-items:center;justify-content:center;margin:calc(var(--zu)*12) 0 0;min-height:calc(var(--zu)*38);padding:calc(var(--zu)*2) calc(var(--zu)*8) calc(var(--zu)*4);border-radius:calc(var(--zu)*7);white-space:nowrap;background:linear-gradient(180deg,#5a6266,#3c4245 16%,#25282a 88%,#1a1c1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1.5px #060707,0 3px 0 1px #060707;color:#eafff8;font:600 calc(var(--zu)*24)/1 var(--xz);letter-spacing:.012em;text-shadow:0 0 9px rgba(47,230,196,.5)}
+#zast #zdr:hover{background:linear-gradient(180deg,#6b7478,#4a5154 16%,#303437 88%,#222527);color:#d9fff6}#zast #zdr:active{transform:translateY(2px)}
+#zast #zdr.on{font-size:calc(var(--zu)*21);color:#ffc48a;text-shadow:0 0 12px rgba(255,139,43,.6);background:linear-gradient(180deg,#4a3322,#3a2718 14%,#2b1c12 80%,#20150d);transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 14px rgba(255,139,43,.28),0 0 0 1.5px #060707,0 1px 0 1px #060707}
+@media(min-width:621px) and (min-height:481px){#zast #zw #zgo{margin-bottom:calc(var(--zu)*17)}#zast.bad #zw #zgo{margin-bottom:calc(var(--zu)*5)}#zast #zdr{margin-top:0;min-height:calc(var(--zu)*50);font-size:calc(var(--zu)*27);border-radius:calc(var(--zu)*9)}#zast #zdr.on{font-size:calc(var(--zu)*21)}}
+@media(min-width:621px) and (min-height:481px) and (pointer:coarse){#zast #zdr{min-height:max(46px,calc(var(--zu)*40))}}
+@media(max-width:620px) and (min-height:481px){#zast #zw #zgo,#zast.bad #zw #zgo{grid-area:4/1;margin-right:calc(38% + 10px)}#zast.bad #zw #zgo{margin-right:0}#zast #zdr{grid-area:4/1;justify-self:end;width:38%;margin:13px 0 5px;min-height:73px;padding:2px 10px 6px;font-size:25px;border-radius:11px;white-space:normal;text-wrap:balance}#zast #zdr.on{font-size:21px}}
+@media(max-height:480px){#zast #zdr{margin-top:9px;min-height:44px;padding:2px 6px 5px;font-size:22px}#zast #zdr.on{font-size:18px}}
+@media(max-height:480px) and (max-width:700px){#zast #zdr{font-size:19px}#zast #zdr.on{font-size:15px}}
+</style>
+<style id="zcss">
+/* запасная буква тех же пропорций: пока настоящая едет из сети, строки не прыгают (на Windows без неё выходил широкий чёрный шрифт) */
+@font-face{font-family:zzz;src:local("Arial Narrow Bold"),local("ArialNarrow-Bold"),local("Roboto Condensed Bold");size-adjust:88%}@font-face{font-family:zzz2;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Helvetica Neue Bold");size-adjust:69%}
+/* Заставка загрузки: видна раньше скриптов. Тот же щиток на том же месте, что в меню демки (demka.js, вид 1): когда всё готово, она просто растворяется и кнопка остаётся где была.
+   Сетка и размеры списаны с demka.js, «u» та же точка кадра 1280 на 720 (раскрывает razm.py). Разошлись — zastavka.js после demka.js подгонит по месту (Z.stik).
+   Всё, что движется, движется через transform: так оно едет, даже пока страница занята */
+#zast{--zu:clamp(.82px,min(calc(100vw/1280),calc(100vh/720)),1.9px);--xz:"Sofia Sans Extra Condensed",zzz,zzz2,sans-serif;--zl:env(safe-area-inset-left,0px);--zr:env(safe-area-inset-right,0px);--zt:env(safe-area-inset-top,0px);--zb:env(safe-area-inset-bottom,0px);position:fixed;inset:0;z-index:9000;overflow:hidden;color:#f3f6f1;background:#0d1a26 url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASogABAAPxFysFAsJqSisAgBgCIJZACdAywFYwDYUnIbx2+yQJIAAP70tPxbw+s+Cu8uFwLvEtzVGz7zXV1z1WO9DABqaxngtgc4DAW0U49mlGhuEvMPXfvB6M+xi1ySAF0cHPBcDX4j9LPrElj+rsV3hXiD1Bt810yFENbkXAf2LNKfc0MC7tMF0aGcsSG4Bqh73FKwAAA=) 50% 50%/cover no-repeat;font:16px/1.4 "Sofia Sans",system-ui,sans-serif;transition:opacity .36s;contain:strict}
+#zast.off{opacity:0;pointer-events:none}#zast.off #zl,#zast.off #zt{opacity:0;transition:opacity .1s}/* буквы уходят первыми: не двоятся с кнопками меню */
+#zast p{margin:0}
+/* картинка снята шире и выше экрана (точка съёмки в FOTO, zastavka.js): Кочка на ней того же роста и там же, где в самой игре. --zm --zx --zy точная подгонка */
+#zk,#zv{position:absolute;left:50%;top:50%;height:115%;width:max(100%,calc(115vh*1840/828));object-fit:cover;transform:translate(-50%,-50%) translate(var(--zx,0px),var(--zy,0px)) scale(var(--zm,1));opacity:0;transition:opacity .3s}#zk.on,#zv.on{opacity:1}#zv.on~.zs{display:none}/* в ролике свой снег */
+@media(orientation:portrait){#zk,#zv{width:112.82%;height:max(100%,calc(112.82vw*940/440))}#zv{display:none}/* ролик только лёжа */#zv.on~.zs{display:block}}
+#zast::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--zu)*210);background:radial-gradient(ellipse 62% 100% at 50% 0,rgba(4,9,20,.72),rgba(4,9,20,0))}
+.zs{position:absolute;inset:-512px 0 0 -256px;will-change:transform;background-image:radial-gradient(circle at 40px 60px,#fff 0 1.4px,#0000 2.4px),radial-gradient(circle at 170px 20px,#fffc 0 1px,#0000 2px),radial-gradient(circle at 110px 190px,#fffd 0 1.8px,#0000 3px),radial-gradient(circle at 230px 150px,#fffa 0 1px,#0000 2px);background-size:256px 256px;opacity:.75;animation:zsn 5.5s linear infinite}
+.zs.zb{background-size:512px 512px;background-image:radial-gradient(circle at 90px 120px,#fff 0 2.6px,#0000 5px),radial-gradient(circle at 330px 60px,#fffc 0 2px,#0000 4px),radial-gradient(circle at 250px 390px,#fffb 0 3px,#0000 6px),radial-gradient(circle at 460px 300px,#fffc 0 2.2px,#0000 4px);animation:zsm 7s linear infinite;opacity:.6}
+@keyframes zsn{to{transform:translate3d(-256px,512px,0)}}@keyframes zsm{to{transform:translate3d(0,512px,0)}}
+#zw{position:absolute;inset:0;z-index:1;display:grid;grid-template:auto 1fr calc(var(--zu)*102) auto/1fr calc(var(--zu)*500) calc(var(--zu)*226) 1fr;column-gap:calc(var(--zu)*16);padding:calc(calc(var(--zu)*24) + var(--zt)) calc(calc(var(--zu)*28) + var(--zr)) calc(calc(var(--zu)*36) + var(--zb)) calc(calc(var(--zu)*28) + var(--zl))}
+#zh{grid-area:1/1/2/5;justify-self:center;text-align:center;font:800 calc(var(--zu)*104)/.92 var(--xz);letter-spacing:-.004em;color:#fff;text-wrap:balance;text-shadow:0 calc(var(--zu)*2) calc(var(--zu)*14) rgba(3,8,18,.7)}#zh span{display:inline-block;white-space:pre-wrap}
+#zpl{grid-area:3/2/5/4;margin:calc(var(--zu)*-16) calc(var(--zu)*-18);border-radius:calc(var(--zu)*18);background:var(--nz,linear-gradient(#0000,#0000)),linear-gradient(180deg,#4d5357,#363b3e 10%,#26292b 52%,#15171a 94%,#0b0c0d);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 0 0 1.5px rgba(255,255,255,.1),0 0 0 1.5px #050606,0 14px 40px rgba(0,0,0,.6)}
+#zds{grid-area:3/2/4/3;position:relative;overflow:hidden}
+#zds,#zqt{border-radius:7px;background:repeating-linear-gradient(0deg,rgba(0,8,10,.34) 0 .7px,#0000 .7px 2px),repeating-linear-gradient(90deg,rgba(0,8,10,.34) 0 .7px,#0000 .7px 2px),linear-gradient(180deg,#02191d,#07363f 14%,#042830 60%,#03171e);box-shadow:inset 0 0 0 1px #020303,0 0 0 2px #0c0e0f,0 1.5px 0 2px rgba(255,255,255,.28)}
+#zcv{position:absolute;inset:0;width:100%;height:100%}
+#zt{position:absolute;left:var(--cx,calc(var(--zu)*204));right:calc(var(--zu)*8);top:calc(var(--zu)*8);white-space:nowrap}
+#zs{display:block;font:800 calc(var(--zu)*31)/1.06 var(--xz);color:#eafff8;text-shadow:0 0 8px rgba(47,230,196,.75);font-variant-numeric:tabular-nums}#zkm{display:block;font:600 calc(var(--zu)*22)/1.14 var(--xz);color:#8ff0dc;font-variant-numeric:tabular-nums}
+/* пройденная дорога на дисплее: огоньки стоят, едет только окошко, через которое их видно. --rs точка дисплея, --gy её строка (считает demka.js) */
+#zp{--r:var(--rs,calc(var(--zu)*4));position:absolute;left:calc(var(--r)*2);right:calc(var(--r)*2);top:calc(var(--r)*var(--gy,21));height:calc(var(--r)*2);overflow:hidden}
+#zf{position:absolute;inset:0;overflow:hidden;transform:translate3d(-100%,0,0);transition:transform .7s linear;will-change:transform}#zf::after{content:"";position:absolute;right:0;top:0;bottom:0;width:calc(var(--r)*1.82);background:#fff3cf}
+#zf>i{position:absolute;inset:0;transform:translate3d(100%,0,0);transition:transform .7s linear;will-change:transform;background:repeating-linear-gradient(90deg,#ffb52e 0 calc(var(--r)*.82),#0000 0 var(--r));-webkit-mask:repeating-linear-gradient(180deg,#000 0 calc(var(--r)*.82),#0000 0 var(--r));mask:repeating-linear-gradient(180deg,#000 0 calc(var(--r)*.82),#0000 0 var(--r))}
+#zqt{grid-area:4/2/5/3;display:flex;align-items:center;gap:calc(var(--zu)*9);margin-top:calc(var(--zu)*12);height:calc(var(--zu)*38);padding:0 calc(var(--zu)*12);overflow:hidden}
+#zl{flex:1;min-width:0;font:600 calc(var(--zu)*20)/1.02 var(--xz);letter-spacing:.008em;color:#ffc46b;text-wrap:balance;opacity:0;transition:opacity .26s}#zl.on{opacity:1}#zl kbd{display:inline-block;margin:0 .14em 0 .5em;padding:.1em .34em .14em;border-radius:.24em;background:#eafff8;color:#07252b;font:800 1em/1 var(--xz);box-shadow:0 .12em 0 #6f9c94}#zl kbd:first-child{margin-left:0}#zl kbd+kbd{margin-left:.1em}/* клавиши в строчке-подсказке */
+#zast button{min-width:0;border:0;cursor:pointer;touch-action:manipulation;color:#241000}#zast button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#zast #zgo{grid-area:3/3/5/4;align-self:stretch;margin:0 0 calc(var(--zu)*5);min-height:0;padding:0 0 calc(var(--zu)*8);border-radius:calc(var(--zu)*13);font:800 calc(var(--zu)*64)/1 var(--xz);text-shadow:0 1px 0 rgba(255,226,190,.55);background:linear-gradient(180deg,#ffc58c,#ff9e47 7%,#ff8b2b 46%,#ec7612);box-shadow:inset 0 calc(var(--zu)*1.500) 0 rgba(255,255,255,.65),inset 0 calc(var(--zu)*-4) calc(var(--zu)*7) rgba(120,46,0,.35),0 0 0 calc(var(--zu)*2) #0a0705,0 calc(var(--zu)*6) 0 calc(var(--zu)*1) #7a3503,0 0 calc(var(--zu)*44) rgba(255,139,43,.42)}
+#zast #zgo:hover{background:linear-gradient(180deg,#ffd5aa,#ffb063 7%,#ff9a41 46%,#f58220)}
+#zast #zgo:active,#zast #zgo.on{transform:translateY(calc(var(--zu)*5));box-shadow:inset 0 calc(var(--zu)*1.500) 0 rgba(255,255,255,.5),inset 0 calc(var(--zu)*-3) calc(var(--zu)*5) rgba(120,46,0,.35),0 0 0 calc(var(--zu)*2) #0a0705,0 calc(var(--zu)*1) 0 calc(var(--zu)*1) #7a3503,0 0 calc(var(--zu)*34) rgba(255,139,43,.42)}
+#zast #zgo.on{font:800 calc(var(--zu)*33)/1.02 var(--xz);padding:0 calc(var(--zu)*14) calc(var(--zu)*4);text-wrap:balance;color:#ffc48a;text-shadow:0 0 12px rgba(255,139,43,.6);background:linear-gradient(180deg,#4a3322,#3a2718 14%,#2b1c12 80%,#20150d);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 calc(var(--zu)*26) rgba(255,139,43,.28),0 0 0 calc(var(--zu)*2) #0a0705,0 calc(var(--zu)*1) 0 calc(var(--zu)*1) #17100a}
+#zast.bad #zgo{font:800 calc(var(--zu)*36)/1 var(--xz);padding:0 calc(var(--zu)*14) calc(var(--zu)*6);text-wrap:balance}
+#zast #zre{flex:none;min-height:0;height:calc(var(--zu)*28);padding:0 calc(var(--zu)*10) calc(var(--zu)*2);border-radius:calc(var(--zu)*5);background:#2b3a3b;color:#8ff0dc;font:600 calc(var(--zu)*18)/1 var(--xz)}
+#zast.bad #zcv,#zast.bad #zp{opacity:.16}#zast.bad #zt{left:calc(var(--zu)*14);white-space:normal}#zast.bad #zkm{font-size:calc(var(--zu)*20);line-height:1.08;color:#eafff8;overflow-wrap:anywhere;margin-top:calc(var(--zu)*2)}#zast.bad #zl{opacity:0}
+@media(min-width:621px) and (min-height:481px) and (pointer:coarse){#zqt{height:max(46px,calc(var(--zu)*40))}}
+@media(max-width:620px) and (min-height:481px){#zast{--zu:1px}#zw{grid-template:auto 1fr 96px auto auto/1fr;padding:calc(34px + var(--zt)) calc(20px + var(--zr)) calc(22px + var(--zb)) calc(20px + var(--zl))}#zh{grid-area:1/1;font-size:clamp(48px,16.200vw,92px)}#zpl{grid-area:3/1/6/2;margin:-12px -10px}#zds{grid-area:3/1}#zt{top:9px;right:4px;left:var(--cx,127px)}#zs{font-size:clamp(19px,6vw,25px)}#zkm{font-size:clamp(16px,4.7vw,19px)}
+#zast #zgo{grid-area:4/1;min-height:78px;margin-top:13px;font-size:52px}#zast #zgo.on,#zast.bad #zgo{font-size:31px}#zqt{grid-area:5/1;margin-top:15px;height:48px}#zl{font-size:18px}#zast.bad #zkm{font-size:18px}}
+@media(max-height:480px){#zast{--zu:1px;--zm:.86;--zy:-4.6vh;--zn:94.8vh}#zk,#zv{height:115%}#zw::before{content:"";position:absolute;left:0;right:0;bottom:0;top:calc(var(--zn) - 34px);z-index:-1;background:linear-gradient(rgba(188,181,173,0),rgb(188,181,173) 32px)}/* низ, где картинка кончилась: цвет её нижнего края. Маской на весь экран нельзя: на телефоне пропадала полоска пути */#zw{grid-template:auto 1fr 60px auto/1fr minmax(0,390px) 168px 1fr;column-gap:12px;padding:calc(12px + var(--zt)) calc(14px + var(--zr)) calc(18px + var(--zb)) calc(14px + var(--zl))}#zh{font-size:clamp(40px,13.500vh,54px);line-height:1}#zpl{margin:-10px -12px}#zt{top:4px;right:4px;left:var(--cx,104px)}#zs{font-size:23px}#zkm{font-size:17px;line-height:1.05}
+#zast #zgo{font-size:46px;padding-bottom:6px}#zast #zgo.on{font-size:26px}#zast.bad #zgo{font-size:28px}#zqt{height:44px;margin-top:9px;padding:0 10px}#zl{font-size:17px}#zast.bad #zs{font-size:20px}#zast.bad #zkm{font-size:14px;line-height:1.05;margin-top:0}}
+@media(max-height:480px) and (max-width:700px){#zast{--zm:.79;--zy:-7.9vh;--zn:87.5vh}#zw{grid-template-columns:0 minmax(0,1fr) 140px 0}}
+@media(prefers-reduced-motion:reduce){.zs{animation:none}}
+/* табличка поверх полного меню: нажали, а остальное ещё собирается. В меню демки то же самое пишет дисплей щитка (DEMKA.zhdi) */
+#ztb{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(6,14,22,.45)}
+#ztb div{display:grid;gap:6px;padding:18px 28px;border-radius:14px;background:#1b2424;color:#f3f6f1;font:18px/1.3 "Sofia Sans",system-ui,sans-serif;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#ztb b{font:800 30px/1.1 "Sofia Sans Extra Condensed",zzz,zzz2,sans-serif}#ztb span{color:#f2cfa6;min-width:15em}
+</style>
+<style>
+html.dm #menu>:not(#dmm){visibility:hidden}/* пока demka.js не встал, старые кнопки не мелькают */
+:root{color-scheme:dark;--ink:#f3f6f1;--dim:#c3cec8;--deep:#10191a;--hot:#ff8b2b;--egg:#f2cfa6;--gold:#ffc861;--btn:#2b3a3b;
+/* система: плашки (главная, тихая, красная), скругления, шаг, размеры текста, тень под буквами без плашки */
+--pl:rgba(16,25,26,.74);--plq:rgba(16,25,26,.64);--red:#a3190f;--r1:6px;--r2:10px;--r3:14px;--g:8px;--t1:13px;--t2:15px;--t3:18px;--t4:28px;--t5:42px;--tsh:0 0 3px #000,0 1px 6px #000c;
+
+--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#3c4848;color:var(--ink);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+h1,h2,b.big{font:800 46px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;margin:0}
+button{font:600 17px/1.1 "Sofia Sans",system-ui,sans-serif;color:var(--ink);background:rgba(16,25,26,.72);border:0;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.panel:focus{outline:0}
+.panel{position:fixed;left:0;top:0;bottom:0;width:min(460px,100%);padding:calc(28px + var(--st)) 28px calc(24px + var(--sb)) calc(28px + var(--sl));display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:auto;background:linear-gradient(90deg,rgba(12,20,21,.93) 60%,rgba(12,20,21,0))}
+.panel h1{font-size:clamp(46px,9vw,76px);line-height:.92}
+.panel p{margin:0;max-width:34ch}
+.go{background:var(--hot);color:#1c1206;font-size:20px;min-height:54px;padding:10px 26px;align-self:flex-start}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid rgba(255,255,255,.25)}
+.sw[aria-pressed=true]{border-color:#fff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:15px}
+dt{font-weight:600}dd{margin:0;color:var(--dim)}
+#res{display:grid;grid-template-columns:repeat(3,auto);gap:4px 26px;justify-content:start}
+#res span{color:var(--dim);font-size:14px}
+#top{position:fixed;top:calc(14px + var(--st));left:calc(16px + var(--sl));right:calc(16px + var(--sr));display:flex;gap:14px;align-items:center;pointer-events:none}
+#top button{pointer-events:auto;font-size:15px;padding:8px 12px}
+#dash{position:fixed;left:calc(16px + var(--sl));bottom:calc(14px + var(--sb));display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+#dial{width:148px;height:148px;flex:none}
+#dial text{fill:var(--ink);font:600 9px "Sofia Sans",sans-serif;text-anchor:middle}
+kbd{font:600 13px "Sofia Sans",sans-serif;color:var(--dim);margin-left:auto;padding-left:8px}
+#msg{position:fixed;left:50%;top:19%;transform:translateX(-50%);width:min(560px,90vw);text-align:center;pointer-events:none;text-shadow:0 0 3px #000b,0 2px 10px #000;opacity:0;transition:opacity .35s}
+#msg.on{opacity:1}#msg span{display:block;font-size:17px;text-wrap:balance}
+#touch{display:none}
+body.touch #touch{display:block}
+body.touch kbd,body.touch .keys{display:none}
+#touch button{position:fixed;width:76px;height:76px;border-radius:50%;font-size:15px;padding:0;background:rgba(16,25,26,.6)}
+#touch svg{width:30px;height:30px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#tl{left:calc(16px + var(--sl));bottom:calc(20px + var(--sb))}#tr{left:calc(104px + var(--sl));bottom:calc(20px + var(--sb))}
+#tg{right:calc(16px + var(--sr));bottom:calc(20px + var(--sb));background:rgba(196,96,14,.8)!important}#tb{right:calc(104px + var(--sr));bottom:calc(20px + var(--sb))}
+
+#left{font:800 40px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;text-shadow:0 1px 8px #000b;flex:1;white-space:nowrap}#left small{display:block;font:600 14px/1.3 "Sofia Sans",sans-serif;color:var(--ink);opacity:.86}
+#hpbox{width:190px;padding-bottom:10px;text-shadow:0 0 3px #000,0 1px 8px #000}#hpbox b{font-weight:600;font-size:15px}#hp{height:9px;border-radius:5px;background:rgba(16,25,26,.72);box-shadow:0 0 0 1px rgba(16,25,26,.72);overflow:hidden;margin-top:5px}#hp i{display:block;height:100%;width:100%;background:#d8e3dc;transition:width .25s,background .25s}#hp i.mid{background:#f0b23f}#hp i.low{background:#ff5a36}
+#radio{position:fixed;right:calc(16px + var(--sr));bottom:calc(18px + var(--sb));width:min(400px,42vw);background:rgba(16,25,26,.72);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.35;pointer-events:none}#radio span{display:block;font-size:13px;color:var(--dim)}#radio.lyric p{color:#ffd9a8}#radio p{margin:2px 0 0;min-height:1.35em}
+#chase{position:fixed;left:50%;top:calc(74px + var(--st));transform:translateX(-50%);background:#a3190f;border-radius:8px;padding:6px 14px;font-weight:600;font-size:17px;pointer-events:none}
+#party{position:fixed;left:50%;top:calc(74px + var(--st));transform:translateX(-50%);background:rgba(16,25,26,.82);border-radius:8px;padding:7px 14px;font-weight:600;font-size:17px;pointer-events:none;display:flex;gap:16px;white-space:nowrap;font-variant-numeric:tabular-nums}#party span:last-child{color:var(--egg)}
+#tdr{right:calc(104px + var(--sr));bottom:calc(108px + var(--sb))}
+#talk{position:fixed;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%);width:min(620px,92vw);background:rgba(12,20,21,.92);border-radius:12px;padding:18px 20px 20px}#talk h3{margin:0;font-size:14px;font-weight:600;color:var(--dim)}#talk p{margin:4px 0 14px;font-size:20px;line-height:1.35}#talk div{display:flex;flex-wrap:wrap;gap:10px}#talk button{background:#2b3a3b;font-size:17px}#talk button:first-child{background:var(--hot);color:#1c1206}
+#res{grid-template-columns:repeat(2,auto)}#far{font:800 clamp(60px,12vw,104px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;margin:0}#far small{display:block;font:600 18px/1.3 "Sofia Sans",sans-serif}
+.panel p{text-wrap:pretty}#menu{justify-content:safe center}@media(max-height:830px){#menu{gap:11px;padding-top:16px;padding-bottom:14px}#menu h1{font-size:54px}#menu dl{font-size:14px;gap:1px 14px;line-height:1.4}#menu .cred{font-size:11.5px;line-height:1.35}#best:empty{display:none}}
+body.touch #dash{bottom:calc(112px + var(--sb))}body.touch #dial{width:104px;height:104px}body.touch #radio{bottom:auto;top:calc(118px + var(--st));font-size:14px}body.touch #talk{bottom:calc(120px + var(--sb))}
+#thorn{right:calc(16px + var(--sr));bottom:calc(108px + var(--sb))}
+.panel{scrollbar-width:none}.panel::-webkit-scrollbar{display:none}.panel .cred{font-size:12.5px;line-height:1.45;opacity:.78;max-width:46ch;margin:0}.cred a{color:inherit}
+@media(max-width:620px){#dash{flex-direction:column-reverse;align-items:flex-start;gap:6px}#dial{width:112px;height:112px}#hpbox{width:140px}#radio{width:calc(100vw - 32px);bottom:auto;top:calc(118px + var(--st))}#top .opt{display:none}.panel{background:linear-gradient(0deg,rgba(12,20,21,.96) 44%,rgba(12,20,21,.75) 64%,rgba(12,20,21,0) 80%);width:100%;justify-content:flex-end}}
+@media(max-height:480px){.panel{background:linear-gradient(90deg,rgba(12,20,21,.95) 60%,rgba(12,20,21,0));justify-content:flex-start;gap:8px;padding-top:calc(14px + var(--st));padding-bottom:calc(12px + var(--sb))}.panel h1{font-size:38px}#far{font-size:56px}.panel .cred{font-size:11.5px;line-height:1.35}#talk{bottom:10px;padding:12px 16px}#talk p{font-size:17px;margin-bottom:8px}body.touch #dial{display:none}body.touch #dash{left:calc(200px + var(--sl));bottom:calc(14px + var(--sb))}body.touch #radio{top:calc(66px + var(--st));width:300px}body.touch #talk{bottom:10px}}
+@media(max-height:480px) and (min-width:621px){.panel .cred{position:fixed;left:calc(460px + var(--sl));right:calc(14px + var(--sr));bottom:calc(10px + var(--sb));max-width:none;opacity:1;padding:8px 10px;background:rgba(12,20,21,.72);border-radius:6px}}
+/* разговор с инспектором: остаётся только он */
+body:has(#talk:not([hidden])) :is(#dash,#radio,#msg,#touch,#top .opt,#bres,#blow,#block){visibility:hidden}
+body.touch #talk{bottom:calc(14px + var(--sb))!important}
+#blow.on,#block.on{background:var(--hot);color:#10191a}#blow.on kbd,#block.on kbd{color:#10191a}
+@media(max-width:1000px){#blow,#block{position:absolute;right:0;top:54px}#blow{right:0}#block{right:142px}body.touch #block{right:122px}}
+@media(max-width:620px){#bsnd{display:none}#msg{top:27%}}
+#wxbox{display:grid;gap:10px}#wxbox fieldset{border:0;margin:0;padding:0}#wxbox legend{padding:0;font-weight:600;font-size:15px;margin-bottom:5px}
+/* гараж: список прокручивается, показатели и кнопки на месте */
+.alt{min-height:54px;font-size:18px;padding:10px 22px}
+#garage{justify-content:flex-start;gap:12px;padding-bottom:calc(14px + var(--sb));overflow:hidden}
+#gbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#5b6b6a transparent;padding-right:6px}
+#gbody h3{font:800 28px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;margin:8px 0 0}
+#gbody fieldset{border:0;margin:0;padding:0}#gbody legend{padding:0;font-weight:600;font-size:15px;margin-bottom:5px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font-size:15px;padding:6px 12px;background:#2b3a3b;touch-action:pan-y}.seg button[aria-pressed=true]{background:#e9e6da;color:#10191a}
+#garage .fx{font-size:14px;line-height:1.35;color:var(--dim);margin-top:5px;max-width:none}
+#garage .sw{touch-action:pan-y}.any{display:block;overflow:hidden;position:relative;background:conic-gradient(#d33,#dc3,#3a5,#38c,#83c,#d33);cursor:pointer}.any input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.any:focus-within{outline:3px solid var(--hot)}
+#gnum,#greg{font:800 28px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;background:#e6e6e0;color:#111;border:2px solid #111;border-radius:5px;height:46px;padding:0 10px;text-align:center;user-select:text;-webkit-user-select:text}#gnum{width:170px}#greg{width:72px}#gnum:focus-visible,#greg:focus-visible{outline:3px solid var(--hot)}
+#gstat{display:grid;gap:5px;font-size:14px}#gstat div{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px}#gstat i{position:relative;height:8px;border-radius:4px;background:#2b3a3b;display:block}#gstat i b{display:block;height:100%;border-radius:4px;background:var(--egg);transition:width .25s}#gstat u{position:absolute;top:-3px;width:2px;height:14px;background:#fff;opacity:.7}
+@media(max-width:620px){#garage{top:40vh;padding-top:22px;background:linear-gradient(0deg,rgba(12,20,21,.96) 80%,rgba(12,20,21,.82) 94%,rgba(12,20,21,0))}#garage h2{display:none}#gstat{grid-template-columns:1fr 1fr;gap:4px 14px;font-size:13px}#gstat div{grid-template-columns:58px 1fr}}
+@media(max-height:480px){#garage h2{display:none}#gstat{grid-template-columns:1fr 1fr;gap:3px 14px;font-size:12.5px}#gstat div{grid-template-columns:54px 1fr}#gact .go,#gact .alt{min-height:44px;font-size:16px;padding:6px 16px}}
+@media(max-width:1000px){#chase,#party{top:calc(124px + var(--st))}}
+@media(max-width:660px) and (min-height:481px){#chase,#party{top:calc(118px + var(--st))}#radio,body.touch #radio{top:calc(158px + var(--st));bottom:auto}#msg{top:max(27%,calc(260px + var(--st)))}}
+@media(max-height:480px) and (max-width:1000px){body.touch #radio{right:auto;left:calc(16px + var(--sl));top:calc(66px + var(--st));width:300px}}
+/* меню: подпись слева, выбор справа */
+#menu #wxbox{gap:6px}#menu #wxbox fieldset{display:block}#menu #wxbox legend{float:left;width:72px;margin:9px 0 0;font-size:14px}#menu #wxbox .seg,#menu #wxbox .trk>div,#menu #wxbox .trk>p{margin-left:76px}#menu #wxbox button{font-size:14px;padding:5px 9px;min-height:36px}#menu #wxbox .trk ul{clear:both}
+#menu .row .alt{padding:10px 14px;font-size:16px;min-height:54px}#menu dl{font-size:13.5px;line-height:1.35;gap:1px 12px}#menu .go{padding:10px 20px}
+body.touch #menu #wxbox button{min-height:42px}
+#menu #wxbox .trk .tip{display:none}@media(max-height:1000px){#menu h1{font-size:54px}}
+#end #res{grid-template-columns:repeat(3,auto);gap:4px 20px}#end #res .big{font-size:30px}#end{gap:12px;justify-content:safe center}@media(max-height:820px) and (min-height:481px){#end{gap:10px;padding-top:calc(14px + var(--st));padding-bottom:calc(16px + var(--sb))}}@media(max-height:480px){#end{gap:5px}#end #far{font-size:40px;line-height:.95}#end #res{gap:0 18px}#end #res .big{font-size:23px;line-height:1.1}#end #res span{font-size:12.5px;line-height:1.2}#end #say{line-height:1.25}#end #res>span{display:none}}
+@media(max-height:480px){#menu h1{font-size:38px}body.touch #radio{top:calc(76px + var(--st))!important}}
+@media(max-height:480px) and (max-width:1000px){#msg{top:calc(168px + var(--st));width:min(440px,50vw)}#msg b.big{font-size:32px}#msg span{font-size:16px;line-height:1.3}#chase{left:auto;right:calc(104px + var(--sr));top:calc(120px + var(--st));transform:none}body.touch #blow{right:84px}body.touch #block{right:206px}}
+@media(max-height:389px){body.touch #radio{top:calc(62px + var(--st))!important;font-size:13px;padding:6px 12px}}
+@media(max-height:480px) and (min-width:621px){#end #again{position:fixed;right:calc(16px + var(--sr));bottom:calc(72px + var(--sb))}#end>.row{position:fixed;right:calc(16px + var(--sr));bottom:calc(16px + var(--sb));flex-wrap:nowrap;align-items:flex-end}}
+@media(max-height:480px) and (max-width:729px){#bsnd2{display:none}}
+.panel .alt,.panel .row button:not(.go):not(.sw),#bq,#restart{background:#2b3a3b}
+#pause{justify-content:safe center}body:has(#pause:not([hidden])) :is(#offr,#msg,#note,#teach,#teach *,#clash,#clash *,#combo,#drm,#sq){visibility:hidden}body.touch:has(#pause:not([hidden])) #top #bres{visibility:hidden}@media(max-width:660px),(max-height:480px){body:has(#pause:not([hidden])) :is(#top,#dash,#touch,#radio,#party,#chase){visibility:hidden}}@media(max-height:760px) and (min-height:481px){#pause{gap:9px;padding-top:calc(14px + var(--st));padding-bottom:calc(12px + var(--sb))}}
+@media(min-width:661px) and (max-width:1000px) and (min-height:481px){body.touch :is(#party,#chase){left:calc(16px + var(--sl));transform:none}}
+@media(max-height:480px) and (max-width:1000px){body.touch #party{left:calc(264px + var(--sl));transform:none;font-size:15px;gap:12px}body.touch:has(#party:not([hidden])) #radio{width:240px}body:has(#party:not([hidden])) #msg{top:calc(168px + var(--st))}}
+@media(max-height:480px) and (max-width:1000px){body.notes.touch #party{left:calc(140px + var(--sl));top:calc(14px + var(--st));padding:6px 10px;gap:10px;font-size:14px}body.notes:has(#party:not([hidden])) #msg{left:calc(16px + var(--sl));top:calc(204px + var(--st));transform:none;width:240px;text-align:left}body.notes #msg b.big{font-size:26px}}
+/* длинная строка с чудесами: узкий экран переносит, сообщение и радио ниже плашки */
+@media(max-width:560px){#party:not(.fest){font-size:14px;gap:0 10px;padding:6px 10px;width:max-content;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;line-height:1.3}}
+@media(max-width:660px) and (min-height:481px){body:has(#party.fest:not([hidden])) #radio,body.touch:has(#party.fest:not([hidden])) #radio{top:calc(168px + var(--st))}body:has(#party.fest:not([hidden])) #msg{top:max(27%,calc(270px + var(--st)))}}
+@media(max-width:380px){#party:not(.fest){font-size:13px}}
+@media(min-width:1001px){body.touch:has(#party.fest:not([hidden])) #radio{top:calc(134px + var(--st))}body.touch:has(#party.fest:not([hidden])) #msg{top:max(19%,calc(224px + var(--st)))}}
+@media(min-width:661px) and (max-width:1000px) and (min-height:481px){body:not(.touch):has(#party:not([hidden]):not(.fest)) #msg{top:max(19%,calc(176px + var(--st)))}}
+@media(max-height:480px) and (max-width:1000px){body.notes.touch #top .opt{display:none}}
+body.notes.touch #tb,body.notes.touch #tg,body.notes.touch #tdr{opacity:.28}body.notes.touch #tl,body.notes.touch #tr{box-shadow:0 0 0 3px #ffcf66,0 0 22px rgba(255,181,46,.55)}
+@media(max-width:620px){body.notes.touch #sub{opacity:0!important}}/* на узком экране субтитр ложится на кольца */
+@media(max-width:660px) and (min-height:481px) and (max-height:760px){body.touch:has(#sub.on):has(#msg.on) #radio{visibility:hidden}body.touch:has(#sub.on) #msg{top:calc(160px + var(--st))}}
+@media(min-width:661px) and (min-height:481px){#menu,#end{background:linear-gradient(90deg,rgba(12,20,21,.93) 80%,rgba(12,20,21,0))}}
+/* легендарная сборка: пока не найдена, вместо имени три лампочки */
+.seg .leg{display:inline-flex;align-items:center;gap:7px}.leg i{width:12px;height:12px;border-radius:50%;background:#10191a;border:2px solid #6d7f7d}.leg i.on{background:var(--c);border-color:var(--c);box-shadow:0 0 9px var(--c)}
+.seg .leg.open{background:linear-gradient(90deg,#b3123f,#8a5a00,#0c7a35,#0a5fb0,#7a1fb0);color:#fff}.seg .leg.open[aria-pressed=true]{background:linear-gradient(90deg,#b3123f,#8a5a00,#0c7a35,#0a5fb0,#7a1fb0);color:#fff;outline:3px solid #fff;outline-offset:1px}#legt:empty{display:none}
+
+/* НАДПИСИ. #msg только команда: коротко, крупно, в небе над дорогой. #note всё остальное: мелкой строкой слева под километрами. #sub.vo фраза голосом. Кто куда попадает, решает msg.js */
+#note{position:fixed;left:calc(16px + var(--sl));top:calc(86px + var(--st));width:max-content;max-width:min(290px,24vw);padding:7px 12px 8px;border-radius:9px;background:rgba(16,25,26,.62);font-size:15px;line-height:1.3;pointer-events:none;opacity:0;transition:opacity .2s;text-wrap:pretty}#note.on{opacity:1}#note b{display:block;font-weight:600}#note span{display:block;color:var(--dim)}
+#sub.vo b{font-weight:600;color:#9fd4ff;margin-right:3px}#sub.vo{color:var(--ink)}
+body:is(.teach,.super,.clash,.scene,.intro) #note,body:has(#talk:not([hidden])) #note{visibility:hidden}body.clash #msg{transition:none}
+#msg b.big{font-size:42px;text-wrap:balance}
+/* вторая строка часто ложится на Деда и гирлянды: под ней тёмная подложка */
+@media(min-height:481px){html body:not(.epic,.clash) #msg span:not(:empty){width:fit-content;max-width:100%;margin:3px auto 0;padding:1px 10px 3px;border-radius:7px;background:rgba(10,16,20,.55)}html body.last:not(.epic,.clash) #msg span:not(:empty){margin-left:0}}
+@media(min-width:1001px) and (min-height:481px){html body:not(.epic,.clash) #msg{top:calc(122px + var(--st))}html body.offr:not(.epic,.clash) #msg{top:calc(152px + var(--st))}html body.mir:not(.epic,.clash) #msg{top:calc(var(--mt,14px) + var(--mh,109px) + 54px)!important}body.mir #msg b.big{font-size:36px}html body:has(#party.fest:not([hidden])) #msg{top:calc(146px + var(--st))}}
+/* телефон и планшет: команда встаёт на место радио, радио ждёт. Шутка тоже там, вдвоём они не бывают */
+body.touch:is(.cmd,.nt) #radio{visibility:hidden!important}
+@media(max-width:1000px) and (min-height:481px){body.touch #note{top:calc(172px + var(--st));max-width:min(340px,44vw)}}
+@media(max-width:660px) and (min-height:481px){body:is(.cmd,.nt) #radio{visibility:hidden!important}#msg b.big,body.touch.epic #msg b.big{font-size:30px}#msg span{font-size:15.5px;line-height:1.3;margin-top:2px}
+ html body:not(.epic,.clash,.mir) #msg{top:calc(160px + var(--st))}html body.mir:not(.epic,.clash) #msg{top:calc(var(--mt,14px) + var(--mh,109px) + 48px)!important}html body:not(.epic,.clash):has(#party.fest:not([hidden])) #msg{top:calc(176px + var(--st))}html body.notes:not(.clash) #msg{top:calc(224px + var(--st))}
+ html body.mir.epic:not(.clash) #msg{top:calc(var(--mt,14px) + var(--mh,109px) + 48px)!important}html body.offr #note{top:calc(184px + var(--st))!important}/* под панелью леса и под зеркалом */
+ #note,body.touch #note{left:50%;transform:translateX(-50%);top:calc(160px + var(--st));max-width:calc(100vw - 32px);font-size:14px;text-align:center}body.mir #note{top:calc(var(--mt,14px) + var(--mh,109px) + 50px)}body.epic #note{top:calc(118px + var(--st))}body.notes #note{top:calc(224px + var(--st))}body:has(#party.fest:not([hidden])) #note{top:calc(176px + var(--st))}
+ body.touch #sub.vo{bottom:calc(100% - 312px - var(--st))}/* над машиной, под строкой подарков и командой: ниже она закрывала саму Кочку */body.touch:is(.mir,.offr) #sub.vo{bottom:calc(100% - 352px - var(--st))}html body.offr:not(.epic,.clash) #msg{top:calc(178px + var(--st))!important}html body.offin:not(.epic,.clash) #msg b.big{font-size:60px}body.touch:is(.last,:has(#sub.vo.on)) #radio{visibility:hidden}}/* пока говорят свои, карточка радио не громоздится сверху */
+@media(max-height:480px) and (max-width:1000px){#msg b.big{font-size:28px}#msg span{font-size:15px;line-height:1.25}#note,body.touch #note{top:calc(76px + var(--st));max-width:240px;font-size:14px;padding:6px 10px}
+ body.touch.cmd:not(.clash) #top .opt{visibility:hidden}html body.touch:not(.epic,.clash,.notes,.mir) #msg,html body.touch:not(.epic,.clash,.notes,.mir):has(#party:not([hidden])) #msg{left:calc(140px + var(--sl));top:calc(12px + var(--st));transform:none;width:min(410px,calc(100vw - 440px))}
+ html body.touch.offr.offin #msg{left:calc(50% + 26px)!important;top:calc(70px + var(--st))!important;transform:translateX(-50%);width:min(300px,42vw)!important}html body.touch.offin #msg b.big{font-size:50px}/* лес: заголовок под панелью, а не поверх */
+ html body.touch.mir:not(.epic,.clash) #msg{left:calc(16px + var(--sl))!important;top:calc(74px + var(--st))!important;transform:none!important;width:264px!important;text-align:left}
+ /* телефон лёжа: счёт подарков уходит под километры, посередине он лежал ровно на дороге */html body.touch:not(.mir,.notes) #party:not(.fest){left:calc(16px + var(--sl));top:calc(72px + var(--st));font-size:14px;padding:6px 10px;gap:10px}html body.touch:not(.mir,.notes,.epic,.clash):has(#party:not([hidden]):not(.fest)) :is(#note,#radio){top:calc(112px + var(--st))!important}body.last.touch #radio{visibility:hidden}
+ body.notes #note{top:calc(204px + var(--st))}body.touch #sub{bottom:calc(60px + var(--sb))}}
+/* команда гаснет треть секунды: радио и кнопки под ней возвращаются, когда её уже нет */body.touch #radio,body.touch #top .opt{transition:visibility 0s .36s}body.touch:is(.cmd,.nt) #radio,body.touch.cmd #top .opt{transition:none}@media(max-height:480px){body.touch.dvr #radio{transition:none}}body.touch:has(#pause:not([hidden])) :is(#radio,#top .opt){transition:none}/* на паузе кнопки уходят сразу */
+</style>
+</head>
+<body>
+<!--ЗАСТАВКА-->
+<div id="zast"><picture><source media="(orientation:portrait)" srcset="zast_v.webp"><img id="zk" src="zast.webp" alt=""></picture><i class="zs za"></i><i class="zs zb"></i>
+<div id="zw"><p id="zh">Без конца <span style="white-space:nowrap">и края</span></p>
+<i id="zpl"></i><div id="zds"><canvas id="zcv" aria-hidden="true"></canvas><p id="zt"><b id="zs">Считаю дорогу</b><span id="zkm">осталось 9&nbsp;100&nbsp;км</span></p><div id="zp" role="progressbar" aria-label="Загрузка" aria-valuemin="0" aria-valuemax="100"><i id="zf"><i></i></i></div></div>
+<button type="button" id="zgo">Поехали</button><div id="zqt"><p id="zl" role="status"></p></div></div></div>
+<script>window.ZVES="demka.js 54,legko.js 3,sheid.js 9,scan/data.js 1010,scan/vani.js 1343,scan/forest.js 346,zima.js 4,base.js 30,kolei.js 13,world.js 65,dvor_put.js 4,weather.js 15,purga.js 17,car.js 61,vani_vid.js 39,korma.js 23,nakl.js 50,nakl_ris.js 67,launch.js 2,svet.js 15,post.js 20,smaz.js 13,scan/shest.js 472,shest.js 9,autos.js 104,sculpt.js 71,props.js 133,radio.js 136,tracks.js 11,events.js 15,drift.js 7,drift_zac.js 20,driftmode.js 30,nitro.js 15,scan/izba_a.js 1886,scan/izba_b.js 2476,scan/izba_c.js 1871,izba.js 9,vill.js 2,place.js 10,tuneparts.js 50,neon.js 9,garage.js 15,scan/ded.js 3123,moroz.js 42,nyprops.js 41,ny.js 33,party.js 12,story.js 31,scan/god.js 3334,dino.js 51,sani.js 32,scan/sneg.js 1489,sneg.js 73,scan/geroi.js 884,driver.js 35,scan/lyudi.js 1068,lyudi.js 15,ride.js 5,lamps.js 6,teach.js 9,help.js 36,calm.js 14,intro.js 13,noty.js 24,avar_zap.js 13,combo.js 6,super.js 9,notes.js 25,clash.js 67,ryk.js 1,epic.js 46,gifts.js 41,fury.js 5,pole.js 15,field.js 44,trial.js 105,snow.js 44,yamy.js 28,square.js 67,dvor_dom.js 24,dinast.js 6,dvor.js 42,dvor_shest.js 47,dvor_dps.js 51,dvor_post.js 26,rgb.js 8,muz.js 20,offroad.js 47,flip.js 6,msg.js 10,voice.js 9,mirror.js 8,kino.js 7,kucha.js 16,scan/dom.js 918,wall_vid.js 47,wall.js 51,roads.js 19,lom.js 34,duelo.js 4,final.js 23,scan/koleso.js 346,koleso.js 11,azs.js 60,scan/masterskaya.js 526,masterskaya.js 10,pit.js 49,zav.js 22,dal.js 34,plavno.js 37,zem.js 20,scan/krylo.js 551,krylo.js 17,scan/boy_mod.js 880,boy_mod.js 22,poly_zem.js 55,poly.js 79,poly_tr.js 11,poly_pog.js 29,poly_boy.js 135,hrust.js 11,magnitola.js 41,pribory.js 11,spidometr.js 35,game.js 66,knopki.js 51,drift_krut.js 22"</script>
+<script src="zastavka.js?v=ed88894b" onerror="document.getElementById('zast').remove()"></script>
+<!--/ЗАСТАВКА-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<canvas id="c"></canvas>
+<div id="top" hidden><div id="left"><span id="km">9100 км</span><small>до Владивостока</small></div>
+  <button id="blow" data-n="Пониженная" aria-pressed="false">Пониженная <kbd>Q</kbd></button><button id="block" data-n="Блокировка" aria-pressed="false">Блокировка <kbd>E</kbd></button><button id="bcam" class="opt" data-n="Камера">Камера <kbd>C</kbd></button><button id="brad" class="opt" data-n="Другая песня">Радио <kbd>N</kbd></button><button id="bres" data-n="Вернуться">На дорогу <kbd>R</kbd></button><button id="bsnd" data-n="Звук">Звук вкл</button><button id="bpause" data-n="Пауза, P">Пауза</button></div>
+<div id="chase" hidden>Погоня</div>
+<div id="party" hidden><span></span><span></span></div>
+<div id="dash" hidden><svg id="dial" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div id="hpbox"><b id="hpt">Кочка цела</b><div id="hp"><i></i></div></div></div>
+<div id="radio" hidden><span id="rname">Радио «Обочина», 101 и 7</span><p id="rtext"></p></div>
+<div id="msg" role="status"><b class="big"></b><span></span></div>
+<div id="talk" hidden><h3 id="who"></h3><p id="line"></p><div id="opts"></div></div>
+<div id="touch" hidden>
+  <button id="tl" aria-label="Влево"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button id="tr" aria-label="Вправо"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  <button id="tb">Тормоз</button><button id="tg">Газ</button><button id="thorn">Гудок</button><button id="tdr">Занос</button>
+</div>
+<section class="panel" id="menu">
+  <h1></h1>
+  <p id="intro">До Владивостока 9100 километров. Машина помнит Олимпиаду. Посмотрим, на сколько её хватит.</p>
+  <div class="row"><button class="go" id="start" disabled>Готовлю дорогу…</button><button class="alt" id="gar">Гараж</button><button class="alt" id="plz">Дрифт на площади</button><button class="alt" id="dvr">Дворы</button><button class="alt" id="dvp">Пост и дворы</button></div>
+  <div id="wxbox"><fieldset><legend>Физика</legend><div class="seg" id="pf"></div></fieldset><fieldset><legend>Зацеп</legend><div class="seg" id="sg"></div></fieldset><fieldset><legend>Дрифт</legend><div class="seg" id="dr1"></div></fieldset><fieldset><legend>Выпуск</legend><div class="seg" id="se"></div></fieldset><fieldset><legend>Погода</legend><div class="seg" id="sw"></div></fieldset><fieldset><legend>Время</legend><div class="seg" id="st"></div></fieldset><fieldset class="trk"></fieldset></div>
+  <details class="keys" id="dkl"><summary>Клавиши</summary><dl>
+    <dt>WASD, стрелки</dt><dd>газ, тормоз и руль</dd>
+    <dt>G</dt><dd>гудок: собаки разбегаются, Дед Мороз помогает</dd>
+    <dt>X, Enter, щелчок</dt><dd>кинуть подарок в нужную сторону</dd>
+    <dt>Shift</dt><dd>держать: нитро, отпустил и погасло, остаток цел. Копится за занос, подарки, полёты и обгоны впритирку. В полёте это форсаж</dd>
+    <dt>Пробел</dt><dd>ручник: с газом и рулём пойдёшь боком</dd>
+    <dt>T, F</dt><dd>зацеп и физика, меняются на ходу</dd>
+    <dt>Q, E</dt><dd>пониженная и блокировка</dd>
+    <dt>В полёте</dt><dd>стрелки: крен и нос, держишь ← или →: бочка; W и S газ, Shift форсаж, E или Enter подарок, пробел мандарины</dd>
+    <dt>R</dt><dd>вернуться на дорогу</dd>
+    <dt>N</dt><dd>другая песня</dd>
+    <dt>Колёсико</dt><dd>камера ближе или дальше</dd>
+    <dt>C, H, V, M</dt><dd>камера, фары, дворники, звук</dd>
+  </dl></details>
+  <p id="best"></p>
+  <details id="dav"><summary>Кто сделал</summary><p class="cred"><b>Разработчик: Корепанов Иван</b><br>Машина: «Кочка», своя модель. Сканы леса: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, CC0. Музыка, голоса и часть роликов сделаны для этой игры с помощью ИИ. Модели езды по открытому коду (MIT): Eiwe Lingefors, Thomas Tartière, Mike Linkovich, Sergey Makeev, David Shoemaker, подробно в <a href="ЛИЦЕНЗИИ.txt" target="_blank" rel="noopener">ЛИЦЕНЗИИ.txt</a>.</p></details>
+</section>
+<section class="panel" id="garage" hidden><h2>Гараж</h2><div id="gstat" aria-label="Характеристики"></div><div id="gbody"></div><div class="row" id="gact"><button class="go" id="ggo">Поехали</button><button class="alt" id="gback">В меню</button></div></section>
+<section class="panel" id="end" hidden><h2 id="verdict"></h2><p id="far"></p><p id="say"></p><div id="res"></div><button class="go" id="again">Попробовать ещё раз</button><div class="row"><button id="plz2">Дрифт на площади</button><button id="gar2">Гараж</button><button id="hom2">Выйти в главное меню</button><button id="bsnd2">Звук вкл</button></div></section>
+<section class="panel" id="pause" hidden><h2>Пауза</h2><p>Владивосток подождёт.</p><button class="go" id="resume">Продолжить</button><div class="row"><button id="restart">Начать сначала</button><button id="plz3">Дрифт на площади</button><button id="gar3">Гараж</button><button id="hom3">Выйти в главное меню</button></div><p class="keys kfly">← →: крен, держишь: бочка. ↓ нос вверх, ↑ нос вниз (I: наоборот). W газ, S тише. Shift или W дважды и держать: форсаж. A D: плавный поворот. Дважды ← или →: быстрая бочка. Пробел: мандарины. E или Enter: подарок в трубу. F: характер самолёта. C: камера. R: сразу к ленте.</p><fieldset class="fs"><legend>Зацеп</legend><div class="seg" id="sg2"></div></fieldset><fieldset class="fs"><legend>Физика</legend><div class="seg" id="pf2"></div></fieldset><fieldset class="fs"><legend>Дрифт</legend><div class="seg" id="dr2"></div><p id="dr2t"></p></fieldset><fieldset class="trk"></fieldset><button id="bq">Картинка</button><p class="keys krd">Держи Shift: нитро. Пробел с газом и рулём: занос. R: на дорогу. T: зацеп. F: физика.</p></section>
+<script src="demka.js?v=c3cdc687"></script>
+<script src="three.min.js"></script><script src="legko.js?v=29ffad10"></script><script src="sheid.js?v=6466511a"></script>
+<script src="scan/data.js?v=404ee05a"></script>
+<script src="scan/vani.js?v=6276ac44"></script>
+<script src="scan/forest.js?v=9fe2f8dd"></script>
+<script src="zima.js?v=1323d4ee"></script>
+<script src="base.js?v=80cbbe3b"></script>
+<script src="kolei.js?v=8f875e8a"></script><script src="world.js?v=8b1e3cfd"></script><script src="dvor_put.js?v=bbf81b74"></script>
+<script src="weather.js?v=d8e9f250"></script><script src="purga.js?v=3340147e"></script>
+<script src="car.js?v=b9c89be4"></script><script src="vani_vid.js?v=3ac29eb0"></script><script src="korma.js?v=25af6529"></script><script src="nakl.js?v=0da2162f"></script><script src="nakl_ris.js?v=0e9c900a"></script>
+<script src="launch.js?v=08f02a31"></script>
+<script src="svet.js?v=4a659792"></script><script src="post.js?v=aa92b7d2"></script><script src="smaz.js?v=7233675c"></script>
+<script src="scan/shest.js?v=6ab36072"></script><script src="shest.js?v=59c705d6"></script><script src="autos.js?v=2e079886"></script>
+<script src="sculpt.js?v=94465a55"></script>
+<script src="props.js?v=24190bd0"></script>
+<script src="radio.js?v=0ae5c5dc"></script>
+<script src="tracks.js?v=312ace2b"></script>
+<script src="events.js?v=91a11593"></script>
+<script src="drift.js?v=f8af7b26"></script>
+<script src="drift_zac.js?v=10c8c024"></script><script src="driftmode.js?v=c66d390a"></script>
+<script src="nitro.js?v=68c7c315"></script>
+<script src="scan/izba_a.js?v=bb8c6fd5"></script>
+<script src="scan/izba_b.js?v=e9a34ee5"></script>
+<script src="scan/izba_c.js?v=c67992e7"></script>
+<script src="izba.js?v=a05e044c"></script>
+<script src="vill.js?v=362ca814"></script>
+<script src="place.js?v=70d78003"></script>
+<script src="tuneparts.js?v=7b430d23"></script>
+<script src="neon.js?v=4f44fa77"></script>
+<script src="garage.js?v=bd6ab088"></script>
+<script src="scan/ded.js?v=1563e33a"></script>
+<script src="moroz.js?v=04ceb73d"></script>
+<script src="nyprops.js?v=6ed384b7"></script>
+<script src="ny.js?v=06b27849"></script>
+<script src="party.js?v=04ad6467"></script>
+<script src="story.js?v=a9d8309a"></script>
+<script src="scan/god.js?v=06152907"></script>
+<script src="dino.js?v=5ff2c588"></script>
+<script src="sani.js?v=896094eb"></script>
+<script src="scan/sneg.js?v=46c49fdc"></script>
+<script src="sneg.js?v=11b809c2"></script>
+<script src="scan/geroi.js?v=1a4bdb27"></script>
+<script src="driver.js?v=65d74680"></script><script src="scan/lyudi.js?v=84921543"></script><script src="lyudi.js?v=29a17b0d"></script>
+<script src="ride.js?v=be8917ec"></script>
+<script src="lamps.js?v=5abad092"></script>
+<script src="teach.js?v=22380151"></script>
+<script src="help.js?v=2ac4f34a"></script>
+<script src="calm.js?v=b980749b"></script>
+<script src="intro.js?v=2d750410"></script>
+<script src="noty.js?v=1e5d65c8"></script><script src="avar_zap.js?v=7a2c5664"></script>
+<script src="combo.js?v=23268214"></script>
+<script src="super.js?v=5baf87f5"></script>
+<script src="notes.js?v=a69dd184"></script>
+<script src="clash.js?v=82960ee7"></script>
+<script src="ryk.js?v=889828ca"></script>
+<script src="epic.js?v=71a8a10d"></script>
+<script src="gifts.js?v=0b7ae205"></script>
+<script src="fury.js?v=81a7ec0e"></script>
+<script src="pole.js?v=a287576a"></script>
+<script src="field.js?v=410681cc"></script>
+<script src="trial.js?v=31b1bf3b"></script>
+<script src="snow.js?v=3dcf5bd3"></script><script src="yamy.js?v=53800ebf"></script>
+<script src="square.js?v=72c942c8"></script><script src="dvor_dom.js?v=25cbd1fe"></script><script src="dinast.js?v=8e99e30b"></script><script src="dvor.js?v=ac0e335e"></script><script src="dvor_shest.js?v=a2f984ed"></script><script src="dvor_dps.js?v=40822aeb"></script><script src="dvor_post.js?v=914e595b"></script>
+<script src="rgb.js?v=3133b590"></script><script src="muz.js?v=d106c6ff"></script><script src="offroad.js?v=adf28f82"></script><script src="flip.js?v=03104067"></script><script src="msg.js?v=714aeb1b"></script><script src="voice.js?v=c224b9d3"></script><script src="mirror.js?v=3683a09c"></script><script src="kino.js?v=18b08470"></script><script src="kucha.js?v=a611b123"></script>
+<script src="scan/dom.js?v=5a8d81d2"></script><script src="wall_vid.js?v=f520eaf9"></script><script src="wall.js?v=8346b841"></script>
+<script src="roads.js?v=d4596507"></script><script src="lom.js?v=b11ea1e9"></script><script src="duelo.js?v=44de7845"></script><script src="final.js?v=0c68b04f"></script><script src="scan/koleso.js?v=98f28ac9"></script><script src="koleso.js?v=84beb727"></script>
+<script src="azs.js?v=66fcd80e"></script><script src="scan/masterskaya.js?v=188da8e6"></script><script src="masterskaya.js?v=55ef6161"></script><script src="pit.js?v=21d825f9"></script><script src="zav.js?v=e1f36f31"></script><script src="dal.js?v=269e4e45"></script><script src="plavno.js?v=0889388b"></script><script src="zem.js?v=370f18da"></script><script src="scan/krylo.js?v=0b131580"></script><script src="krylo.js?v=190323a6"></script><script src="scan/boy_mod.js?v=7cb1deb4"></script><script src="boy_mod.js?v=4730c88b"></script><script src="poly_zem.js?v=214f1162"></script><script src="poly.js?v=fe2ffdb0"></script><script src="poly_tr.js?v=3d92218e"></script><script src="poly_pog.js?v=14e91b7c"></script><script src="poly_boy.js?v=bfb49de0"></script>
+<script src="hrust.js?v=3889f623"></script><script src="magnitola.js?v=20f205d7"></script><script src="pribory.js?v=9b66c37c"></script><script src="spidometr.js?v=4a0adddd"></script><script src="game.js?v=387a111d"></script><script src="knopki.js?v=3c7f8642"></script><script src="drift_krut.js?v=daa5e13f"></script>
+</body>
+</html>

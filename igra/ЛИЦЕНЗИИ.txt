@@ -1,0 +1,55 @@
+﻿Модели езды (car.js, пресеты «Цепкая», «Раллийная», «Дрифтовая», «Тяжёлая»).
+Формулы и числа взяты из проектов ниже, переписаны и пересчитаны под эту игру.
+
+ascii-racer, https://github.com/eiwe/ascii-racer
+  Copyright (c) 2026 Eiwe Lingefors
+winter-driving, https://github.com/tartieret/winter-driving
+  Copyright (c) 2026 Thomas Tartière
+carphysics2d, https://github.com/spacejack/carphysics2d (Mike Linkovich, по работе Marco Monster)
+  Copyright (c) 2015
+ArcadeCarPhysics, https://github.com/SergeyMakeev/ArcadeCarPhysics
+  Copyright (c) 2018 Sergey Makeev
+Godot Easy Vehicle Physics, https://github.com/DAShoe1/Godot-Easy-Vehicle-Physics
+  Copyright (c) 2024 David Shoemaker
+  Copyright (c) 2021 Dechode
+  Copyright (c) 2024 Baron Wittman
+
+Все пять под The MIT License (MIT):
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+three.js r128, https://threejs.org
+  Copyright (c) 2010-2021 three.js authors
+  The MIT License (MIT), текст выше.
+
+Сканы леса и небо: Poly Haven, https://polyhaven.com, CC0.
+
+Шрифты Sofia Sans и Sofia Sans Extra Condensed, https://github.com/lettersoup/Sofia-Sans, SIL Open Font License 1.1.
+Страница берёт их у Google Fonts. Нет сети: останется системный шрифт.
+
+
+УСЛОВИЯ ИГРЫ «БЕЗ КОНЦА И КРАЯ»
+© 2026, разработчик: Корепанов Иван.
+Играть, снимать видео и стримить можно всем, даже если на видео есть реклама. Бесплатно передавать копии тоже можно.
+Продавать игру, её части и копии, ставить платный доступ или рекламу внутри игры нельзя без разрешения автора.
+Свой код игры (файлы .js и .html, кроме моделей и чужих материалов внутри них): PolyForm Noncommercial License 1.0.0, https://polyformproject.org/licenses/noncommercial/1.0.0
+Свои модели и картинки: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru
+Музыка, голоса и ролики сюжета (папки music, muz, voice, video) сделаны для игры с помощью ИИ (сервисы Google). Их можно распространять и менять вместе с игрой. Продавать отдельно, обучать на них нейросети и выдавать за работу человека нельзя.
+Название «Без конца и края», имя машины «Кочка» и значок «Подскок» остаются за автором: своей переделке дай другое имя.
+Чужие материалы выше остаются под своими лицензиями.
