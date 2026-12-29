@@ -62,6 +62,16 @@ void main(){vec2 u=v;vec3 dd=vec3(0.);if(dr>0.&&cab>.5){if(inside()<.5){dd=pane(
  vec2 w=(v-.5)*vec2(min(asp,1.3),1.);c*=1.-smoothstep(.28,.95,length(w))*.5;
  c=mix(12.92*c,1.055*pow(max(c,vec3(0.)),vec3(.41667))-.055,step(.0031308,c));gl_FragColor=vec4(c,dot(c,vec3(.299,.587,.114)));}`,
  {tS:U1(null),tA:U1(null),tB:U1(null),ao:U1(1),bl:U1(.5),t:U.t,dr:U1(1),asp:U1(1),tD:U1(null),cab:U1(0),iP:depU.iP,cW:U1(new THREE.Matrix4()),cabM:U.cabM,eyeL:U1(new THREE.Vector3()),uWip:U.wip,uPre:U.pre,ex:U1(1.02),sat:U1(1),ctr:U1(.45),cool:U1(0),nt:U1(0),skK:U1(1),airK:U1(0),my:U1(0),zp:V2(),airC:U1(new THREE.Color()),...PURGA.u},VR);
+// ступень «встроенная видеокарта» (VST, sheid.js): тон, насыщенность и ночь считаем один раз в табличку 32x32x32, кадр берёт готовый цвет. Капель, салона и затенения на этой ступени нет и так
+let mV=null,mT=null,tT=null;if(window.VST&&VST.on){const F=mC.fragmentShader,g0=F.indexOf(' if(cool>0.)c/='),g1=F.indexOf(' vec2 w=(v-.5)'),ac=F.slice(F.indexOf('vec3 aces('),F.indexOf('vec3 drop('));
+ tT=new THREE.WebGLRenderTarget(1024,32,HF);
+ mT=mk('uniform float ex,cool,sat,ctr,nt;'+ac+'void main(){vec2 q=floor(gl_FragCoord.xy);vec3 e=vec3(mod(q.x,32.),q.y,floor(q.x/32.))/31.;e*=e;vec3 c=.35*e/max(1.-e,.02);float sk=0.;'+F.slice(g0,g1)+'c=mix(12.92*c,1.055*pow(max(c,vec3(0.)),vec3(.41667))-.055,step(.0031308,c));gl_FragColor=vec4(c,1.);}',mC.uniforms);
+ mV=mk(PURGA.gl+`uniform highp sampler2D tS,tB,tD,tT;uniform float bl,asp,skK,airK,my;uniform vec2 zp;uniform vec3 airC;uniform mat4 cW;varying vec3 wr;
+void main(){vec3 c=texture2D(tS,v).rgb+texture2D(tB,v).rgb*bl;
+ if(airK>0.){float D=texture2D(tD,v).x,rl=inversesqrt(dot(wr,wr)),up=wr.y*rl,L=1e4,k,sk=0.;if(D>=.99999){sk=1.;k=exp(-max(up,0.)*8.);c*=mix(1.,skK,smoothstep(-.02,.18,up));}else{float z=zp.y/(D*2.-1.+zp.x),b=exp(-max(cW[3].y+wr.y*z-my-3.,0.)*.085);L=z/rl;k=b-b*exp(-max(L-14.,0.)*airK);}
+  c=mix(c,airC,k*(.80-.60*smoothstep(.30,1.1,max(c.r,max(c.g,c.b)))));if(kP.x>0.||kP.w>.01)c=kray_(c,cW[3].xyz,wr*rl,L,sk);}
+ c=max(c,vec3(0.));c=sqrt(c/(c+.35))*31.;float s=min(floor(c.b),30.);vec2 u=(vec2(c.r+s*32.,c.g)+.5)*vec2(1./1024.,1./32.);c=mix(texture2D(tT,u).rgb,texture2D(tT,u+vec2(1./32.,0.)).rgb,c.b-s);
+ vec2 w=(v-.5)*vec2(min(asp,1.3),1.);c*=1.-.24*smoothstep(.28,.95,length(w));gl_FragColor=vec4(c,dot(c,vec3(.299,.587,.114)));}`,{...mC.uniforms,tT:U1(tT.texture)},VR)}
 const mF=mk(`uniform sampler2D t0,tD;uniform vec2 p;uniform float t;float r(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec4 M=texture2D(t0,v);float a=texture2D(t0,v+vec2(-p.x,-p.y)).a,b=texture2D(t0,v+vec2(p.x,-p.y)).a,c=texture2D(t0,v+vec2(-p.x,p.y)).a,d=texture2D(t0,v+p).a;
  float lo=min(M.a,min(min(a,b),min(c,d))),hi=max(M.a,max(max(a,b),max(c,d)));vec3 o=M.rgb;
@@ -80,7 +90,7 @@ const pass=(R,m,t)=>{quad.material=m;R.setRenderTarget(t);R.render(quadScene,qua
 post._={mk,pass,HF,depU}; // для смаза дороги, smaz.js
 post.resize=R=>{const s=R.getDrawingBufferSize(new THREE.Vector2());if(s.x===W&&s.y===H)return;W=s.x;H=s.y;for(const x of[S,A,B,L,M_,...BL])if(x){if(x.depthTexture)x.depthTexture.dispose();x.dispose()}
   const T=(w,h,o=HF)=>new THREE.WebGLRenderTarget(Math.max(2,w|0),Math.max(2,h|0),o);
-  M_=null;S=T(W,H,{...HF,depthBuffer:true});S.depthTexture=new THREE.DepthTexture(W,H,THREE.UnsignedIntType);
+  M_=null;S=T(W,H,{...HF,depthBuffer:true});S.depthTexture=new THREE.DepthTexture(W,H,THREE.UnsignedIntType);if(mV){/* вдвое легче память кадра: альфа (мокрая дорога) на простой картинке не нужна */const g=R.getContext(),o=R.getRenderTarget();R.setRenderTarget(S);const f=i=>{g.bindTexture(g.TEXTURE_2D,R.properties.get(S.texture).__webglTexture);g.texImage2D(g.TEXTURE_2D,0,i?g.RGBA16F:g.R11F_G11F_B10F,W,H,0,i?g.RGBA:g.RGB,g.HALF_FLOAT,null)};f(0);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)f(1);R.state.bindTexture(g.TEXTURE_2D,null);R.setRenderTarget(o)}
   A=T(W/2,H/2);B=T(W/2,H/2);L=T(W,H,{...HF,type:THREE.UnsignedByteType});
   BL=[1,2,3,4,5,6].map(i=>T(W/2**i,H/2**i))};
 let gl0,fx=1,inS=0;
@@ -98,7 +108,7 @@ post.render=(R,scene,cam,o)=>{
     R.autoClear=false;for(let i=n-1;i>0;i--){mUp.uniforms.t0.value=C[i].texture;mUp.uniforms.p.value.set(1/C[i].width,1/C[i].height);pass(R,mUp,C[i-1])}R.autoClear=ac}
   const c=mC.uniforms;c.sat.value=o.sat??1;c.cool.value=o.cool||0;c.ex.value=o.ex??1.02;c.ctr.value=o.ctr??.45;c.tS.value=S.texture;c.tA.value=A.texture;c.tB.value=BL[mid?0:1].texture;c.ao.value=fx;c.bl.value=mid?.34:.42;c.nt.value=o.nt||0;c.skK.value=o.sky??1;c.airK.value=(o.airK||0)+(1-fx)*(o.mist||0)*.11;/* туман без объёма: добираем дымкой */c.my.value=o.y;if(o.air)c.airC.value.copy(o.air);{const e=cam.projectionMatrix.elements;c.zp.value.set(e[10],e[14])}c.dr.value=mid?post.drops:0;c.asp.value=W/H;c.tD.value=S.depthTexture;c.cab.value=post.cab?1:0;c.cW.value.copy(cam.matrixWorld);c.eyeL.value.copy(cam.position).applyMatrix4(U.cabM.value);
   if(post.smaz){const z=mid&&post.q>0?post.smaz(R,cam,S,A,fx):post.smaz.free();if(z){c.tS.value=z;c.ao.value=0}} // смаз дороги: в z кадр уже вместе с тенями и туманом
-  pass(R,mC,L);let F_=L;VQ.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+  if(mV&&VST.zima)VST.zima();if(mV&&!mid&&!post.cab){pass(R,mT,tT);pass(R,mV,L)}else pass(R,mC,L);let F_=L;VQ.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
   if(post.mb>0&&mid){if(!M_)M_=new THREE.WebGLRenderTarget(W,H,{...HF,type:THREE.UnsignedByteType});const u=mM.uniforms;u.t0.value=L.texture;u.pv.value.multiplyMatrices(VP,cam.matrixWorld);u.k.value=post.mb;pass(R,mM,M_);F_=M_}else if(post.mb<0&&M_){M_.dispose();M_=null}VP.copy(VQ);
   mF.uniforms.t0.value=F_.texture;mF.uniforms.p.value.set(1/W,1/H);pass(R,mF,null)};
 }

@@ -4,12 +4,10 @@
 window.KOLESO=typeof SCAN==='undefined'||!SCAN.koleso?null:(()=>{
 const K=SCAN.koleso,T={},B={},NM=['w0','w1','w2','w3',...K.m.susp.bones.map(b=>b[0])];
 let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;// свой жребий: общий RND не трогаем, чтобы дорога не менялась
-const bin=(s,C)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new C(a.buffer)};
+const bin=(s,C)=>RASP.bin(s,C);
 let mesh=null,G,prime=0,k1=0,vk=0,bz=0,bv=0,pop=0,ph=0,lad=0,lv=0,av=0,roll=0;
 // картинки грузятся сами и уходят в видеокарту по одной ещё в меню: при появлении колёс ждать нечего
-const TXK={};for(const m of'dno'){const t=TXK[m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=m==='o'?1:8;const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle=m==='d'?'#3a3a3e':m==='n'?'#8080ff':'#ffa000';x.fillRect(0,0,2,2);t.image=c;t.needsUpdate=true;
-  const im=new Image(),ok=()=>{t.image=im;t.needsUpdate=true;t.up_=1};im.src=`scan/${typeof LEGKO!=='undefined'&&LEGKO?'m/':''}koleso_${m}.jpg`;im.decode?im.decode().then(ok,()=>{im.onload=ok}):im.onload=ok}
-let tr=0;const send=()=>{const R=window.GAME&&GAME.R,t=R&&Object.values(TXK).find(t=>t.up_===1);if(t){t.up_=2;R.initTexture(t)}if(++tr<240&&Object.values(TXK).some(t=>t.up_!==2))setTimeout(send,200)};setTimeout(send,350);
+const TXK={};for(const m of'dno'){const t=TXK[m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=m==='o'?1:8;KART.pozd(t,'koleso_'+m,{c:m==='d'?'#3a3a3e':m==='n'?'#8080ff':'#ffa000'})}/* до картинки ровный цвет или миниатюра, см. kart.js */
 
 T.build=()=>{G=new THREE.Group();car.g.add(G);for(const n of NM){const b=B[n]=new THREE.Bone();b.name=n;const i=+n[1];if(n[0]==='w'){b.rotation.order='YXZ';car.vis[i].add(b)}else if(n[0]==='h')car.vis[i].add(b);else G.add(b)}
   // колесо одно: левые как есть, правые отражены, а буквы на боковине повёрнуты обратно

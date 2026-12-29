@@ -3,7 +3,7 @@ window.IZBA=(()=>{
 const I={list:[],near:58,gain:.8},S={a:[6.2,7.4,2.75,.92,.55],b:[7.2,7.6,2.62,.76,.55],c:[5.6,7,2.55,1.22,.8]},M={},v=new V3();
 // порядок по улице: соседи и дома напротив разные; справа изба отражена, крыльцом всегда навстречу
 I.pick=k=>'abcbacab'[k%8];
-const bin=(s,T)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer)};
+const bin=(s,T)=>RASP.bin(s,T);
 const geo=d=>{const g=new THREE.BufferGeometry(),p=bin(d.p,Int16Array),P=new Float32Array(p.length);for(let i=0;i<p.length;i++)P[i]=p[i]*12/32767;const uv=new THREE.BufferAttribute(bin(d.u,Uint16Array),2,true);
   g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(bin(d.m,Int8Array),3,true));g.setAttribute('uv',uv);g.setAttribute('uv2',uv);g.setIndex(new THREE.BufferAttribute(d.n>65535?bin(d.i,Uint32Array):bin(d.i,Uint16Array),1));return g};
 // ореолы лампочек: по скатам фасада и вдоль карнизов

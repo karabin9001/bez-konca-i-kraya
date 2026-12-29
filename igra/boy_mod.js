@@ -9,11 +9,9 @@
 window.BOYMOD=typeof SCAN==='undefined'||!SCAN.boy||!window.KRYLO?null:(()=>{
 const D=SCAN.boy,T={hide:0,on:0/* 0 лежит в багажнике, 0…1 выскакивает, 1 стоит на крыше: ведёт poly_boy.js на взлёте */},K=KRYLO,TAU=Math.PI*2,ALL=[];
 let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647; // свой жребий: общий RND не трогаем
-const bin=(s,C)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new C(a.buffer)};
+const bin=(s,C)=>RASP.bin(s,C);
 // ================= КАРТИНКИ: пока не пришли, ровный цвет; в видеокарту по одной ещё в меню
-const TX={};for(const a of'ab')for(const m of'dno'){const t=TX[a+m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=m==='o'?1:8;const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle=m==='d'?a==='a'?'#b8702c':'#a8a4a0':m==='n'?'#8080ff':'#ffa000';x.fillRect(0,0,2,2);t.image=c;t.needsUpdate=true;
-  const im=new Image(),ok_=()=>{t.image=im;t.needsUpdate=true;t.up_=1},ok=()=>window.PLAV&&PLAV.later?PLAV.later(t,ok_):ok_()/* телефону картинка нужна только к концу дороги, см. plavno.js */;im.src=`scan/${typeof LEGKO!=='undefined'&&LEGKO?'m/':''}boy_${a}_${m}.jpg`;im.decode?im.decode().then(ok,()=>{im.onload=ok}):im.onload=ok}
-let tr=0;const send=()=>{const R=window.GAME&&GAME.R,t=R&&Object.values(TX).find(t=>t.up_===1);if(t){t.up_=2;R.initTexture(t)}if(++tr<240&&Object.values(TX).some(t=>t.up_!==2))setTimeout(send,200)};setTimeout(send,900);
+const TX={};for(const a of'ab')for(const m of'dno'){const t=TX[a+m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=m==='o'?1:8;KART.pozd(t,`boy_${a}_${m}`,{c:m==='d'?a==='a'?'#b8702c':'#a8a4a0':m==='n'?'#8080ff':'#ffa000',later:1})}/* до картинки ровный цвет или миниатюра, см. kart.js */
 // материал крыльев со своими картинками: шейдер тот же до буквы, поэтому второй раз не собирается
 const MT={},mat=(a,glow)=>{const k=a+(glow||'');if(MT[k])return MT[k];const s=K._.ms[0].material,m=new THREE.MeshStandardMaterial({skinning:true,vertexColors:true,map:TX[a+'d'],normalMap:TX[a+'n'],roughnessMap:TX[a+'o'],metalnessMap:TX[a+'o'],roughness:1,metalness:1});m.envMapIntensity=s.envMapIntensity;m.onBeforeCompile=s.onBeforeCompile;m.customProgramCacheKey=s.customProgramCacheKey;if(glow)m.emissive.setHex(glow);MATS.push(m);return MT[k]=m};
 // ================= СЕТКИ И КОСТИ

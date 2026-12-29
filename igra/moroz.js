@@ -8,13 +8,9 @@ const HIP=.80,BELT=.12,TH=.36,SH=.36,ANK=.08,UA=.26,FA=.31,SX=.212,SY=.415,WR=.2
 let GEO=null,ms=0;const GO=new V3(0,-.100,.030);/* хват в осях запястья: посох лежит на ладони, пальцы вокруг */
 
 // ================= СЕТКА И ТЕКСТУРЫ из Blender (один раз)
-const D_=window.DED_GEO,bin=(s,T)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer)};
-// картинки раскрываются, пока грузится остальное; на телефоне вдвое мельче
-// в видеокарту картинки уходят по одной ещё в меню, чтобы первый показ не дёрнул кадр
-const send=()=>{const R=window.GAME&&GAME.R,q=['d','n','o'].map(k=>TX_[k]).filter(t=>!t.up_),t=R&&q.find(t=>t.image);if(t){t.up_=1;R.initTexture(t);q.pop()}if(q.length&&(send.n=(send.n||0)+1)<240)setTimeout(send,250)};
-const TX_={},SM=matchMedia('(pointer:coarse)').matches;
-for(const k of['d','n','o']){const t=TX_[k]=new THREE.Texture();t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=k==='o'?1:4;const im=new Image(),ok=()=>{let p=im;if(SM&&k!=='o'){p=document.createElement('canvas');p.width=im.width/2;p.height=im.height/2;p.getContext('2d').drawImage(im,0,0,p.width,p.height)}t.image=p;t.needsUpdate=true;TX_.n_=(TX_.n_||0)+1};im.src=D_.tex[k];/* раскрываем заранее, вне кадра */im.decode?im.decode().then(ok,ok):im.onload=ok}
-setTimeout(send,250);
+const D_=window.DED_GEO,bin=(s,T)=>RASP.bin(s,T);
+// картинки (scan/ded_*.webp, на телефоне вдвое мельче) догружаются после меню и ложатся в видеокарту полосами, см. kart.js
+const TX_={};for(const k of['d','n','o']){const t=TX_[k]=new THREE.Texture();t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=k==='o'?1:4;KART.pozd(t,'ded_'+k)}
 // aJ: сустав, вес второй кости, вещество, метка; правая рука и нога — отражение левой (сустав+1)
 function build(){if(GEO)return GEO;const t0=performance.now(),n=D_.n,p=bin(D_.p,Int16Array),m=bin(D_.m,Int8Array),u=bin(D_.u,Uint16Array),j=bin(D_.j,Uint8Array),e=bin(D_.e,Uint8Array),x=bin(D_.x,Uint8Array),I=bin(D_.i,Uint16Array),r=new Int32Array(n).fill(-1);let c=n;for(let i=0;i<n;i++)if(x[i])r[i]=c++;
   const P=new Float32Array(c*3),N=new Int8Array(c*4),U_=new Uint16Array(c*2),J=new Uint8Array(c*4),E=new Uint8Array(c*4);

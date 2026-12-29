@@ -2,12 +2,10 @@
 // Один материал и одна программа на всех: краску, затенение и грязь несут вершины. Дальше DIST метров кузов и колёса рисует облегчённая сетка.
 window.SHEST=typeof SCAN==='undefined'||!SCAN.shest?null:(()=>{
 const D=SCAN.shest,T={D,DIST:typeof LEGKO!=='undefined'&&LEGKO?15:24},c_=new THREE.Color(),lin=h=>(c_.set(h).convertSRGBToLinear(),[c_.r,c_.g,c_.b]),PI=Math.PI;
-const bin=(s,C)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new C(a.buffer)},bk={};
+const bin=(s,C)=>RASP.bin(s,C),bk={};
 const part=(L,n)=>{const k=L+n;if(bk[k]!==undefined)return bk[k];const d=D.m[L][n];return bk[k]=d?{p:bin(d.p,Int16Array),n:bin(d.n,Int8Array),u:bin(d.u,Uint16Array),a:bin(d.a,Uint8Array),i:bin(d.i,Uint16Array)}:null};
 // картинки грузятся сами и уходят в видеокарту по одной ещё в меню
-const TX_={};for(const m of'dno'){const t=TX_[m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=m==='o'?1:8;const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle=m==='d'?'#8a8a8c':m==='n'?'#8080ff':'#ff8000';x.fillRect(0,0,2,2);t.image=c;t.needsUpdate=true;
-  const im=new Image(),ok=()=>{t.image=im;t.needsUpdate=true;t.up_=1};im.src=`scan/${typeof LEGKO!=='undefined'&&LEGKO?'m/':''}shest_${m}.jpg`;im.decode?im.decode().then(ok,()=>{im.onload=ok}):im.onload=ok}
-let tr=0;const send=()=>{const R=window.GAME&&GAME.R,t=R&&Object.values(TX_).find(t=>t.up_===1);if(t){t.up_=2;R.initTexture(t)}if(++tr<240&&Object.values(TX_).some(t=>t.up_!==2))setTimeout(send,200)};setTimeout(send,500);
+const TX_={};for(const m of'dno'){const t=TX_[m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=m==='o'?1:8;KART.pozd(t,'shest_'+m,{c:m==='d'?'#8a8a8c':m==='n'?'#8080ff':'#ff8000'})}/* до картинки ровный цвет или миниатюра, см. kart.js */
 let M=null;T.mat=()=>{if(M)return M;M=std({snow:'(.92*smoothstep(.94-vK.y,1.34-vK.y,fb(vL.xz*4.3+2.4*fb(vL.xz*2.1+7.))*.62+fb(vL.xz*23.)*.38+.08*smoothstep(1.35,.9,abs(vL.z))))',map:TX_.d,normalMap:TX_.n,roughnessMap:TX_.o,metalnessMap:TX_.o,roughness:1,metalness:1,side:THREE.DoubleSide});
   M.onBeforeCompile=s=>{const ko=window.KORMA;if(ko)s.uniforms.uKq=ko.U.uKq;s.vertexShader='attribute vec4 aC,aK;varying vec4 vC,vK;varying vec3 vL;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC=aC;vK=aK;vL=position;');
     // aC: краска и затенение; aK: x сколько липнет грязи, y держится ли снег сверху (на тёплом капоте клочьями, в салоне нет). Снизу грязь с дороги, поверх неё корка снега: у порогов, за колёсами, на корме

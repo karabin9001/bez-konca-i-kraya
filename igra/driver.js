@@ -46,8 +46,8 @@ const rim=(a,o,k=0)=>o.copy(WC).addScaledVector(WX_,cos(a)*(WR_-k*.03)).addScale
 // ================= НОВЫЙ ВИД: модель из Blender (scan/geroi.js, исходники в w14/vod48/blend). Кости и движения прежние, поверх них одна сетка с суставами.
 // Не загрузился файл или в адресе ?people=old — работает прежняя сборка выше.
 const NW=(()=>{const G_=window.GEROI_GEO;if(!G_||/[?&]people=old/.test(location.search))return null;
-  const bin=(s,T)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer)};
-  const TX={},N={ok:0,hand:[0,0],ey:[0,0],lid:0,m:[0,0,0,0,0,0]};for(const k of['d','n','o']){const t=TX[k]=new THREE.Texture();t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=k==='o'?1:4;const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;N.ok++};im.src=G_.tex[k]}
+  const bin=(s,T)=>RASP.bin(s,T);
+  const TX={},N={ok:0,hand:[0,0],ey:[0,0],lid:0,m:[0,0,0,0,0,0]};for(const k of['d','n','o']){const t=TX[k]=new THREE.Texture();t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=k==='o'?1:4;const zv=i=>KART.im('geroi_'+k,'webp').then(im=>{t.image=im;t.needsUpdate=true;N.ok++},()=>{/* не приехала: без неё сиденье пустое, просим ещё */if(i<30)setTimeout(zv,8e3,i+1)});zv(0)}
   const HJ=[0,.150,-.012],HP=[.078,.413,.056],EY=[.0325,.1365,.0500],K1=[.027,-.028,0],K2=.0475,NJ=20; // кудри, наушник, глаз: те же числа, что в blend/parts.py
   // правая рука, наушник, глаз и веко — отражение левых: сустав+1; у таза и головы отражение остаётся в своём суставе
   let geo=null;function build(){if(geo)return geo;const n=G_.n,p=bin(G_.p,Int16Array),m=bin(G_.m,Int8Array),u=bin(G_.u,Uint16Array),j=bin(G_.j,Uint8Array),a=bin(G_.a,Int8Array),I=bin(G_.i,Uint16Array),r=new Int32Array(n).fill(-1);let c=n;for(let i=0;i<n;i++)if(j[i*4+3])r[i]=c++;

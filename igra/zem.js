@@ -34,8 +34,8 @@ function span(cm){if(sC===cm&&sF===fr)return sp;sC=cm;sF=fr;sp[0]=-1e9;sp[1]=1e9
 function before(R,s,cm){const r=rec.get(this);if(!r||r.k||!Z.on)return;const q=span(cm),h=CH/(r.nr-1),i0=clamp(Math.floor((q[0]-r.s0)/h)-1,0,r.nr-2),i1=clamp(Math.ceil((q[1]-r.s0)/h)+1,i0+1,r.nr-1);r.g.setDrawRange(i0*r.J*6,(i1-i0)*r.J*6)}
 // выбор ступени на кадр: d — метров до куска. Зовёт lodChunk
 Z.ground=(c,d)=>{if(!QU)return false;pick(c.mesh,c,d);if(c.dv)pick(c.dv.m,c,d);return Z.on||!c.lg};
-function pick(m,c,d){const r=rec.get(m);if(!r)return;if(r.g!==m.geometry){/* кусок получил новую сетку */const i=QU.indexOf(r);QU[i]=mk(c,m,m.geometry.attributes.position.count/r.nr,r.nr);return}need(r);const D=r.w?DW:Z.D;let k=!Z.on||d<D[0]?0:d<D[1]?1:d<D[2]?2:3;if(k&&!r.L[k-1])k=0;{const q=car.pos.z-r.s0;if(q>-4&&q<CH+4)k=0}/* под колёсами всегда полная сетка, та же, что была */r.k=k;const ix=k?r.L[k-1]:r.ix;if(r.g.index!==ix)r.g.index=ix;r.g.setDrawRange(0,k?ix.count:r.n)}
-const DW=Z.DW=[14,46,110];
+function pick(m,c,d){const r=rec.get(m);if(!r)return;if(r.g!==m.geometry){/* кусок получил новую сетку */const i=QU.indexOf(r);QU[i]=mk(c,m,m.geometry.attributes.position.count/r.nr,r.nr);return}need(r);const D=r.w?DW:Z.D;let k=!Z.on||d<D[0]?0:d<D[1]?1:d<D[2]?2:3;if(k&&!r.L[k-1])k=0;{const q=car.pos.z-r.s0;if(q>-4&&q<CH+4)k=window.VST&&VST.on&&r.L[0]?1:0}/* под колёсами всегда полная сетка, та же, что была */r.k=k;const ix=k?r.L[k-1]:r.ix;if(r.g.index!==ix)r.g.index=ix;r.g.setDrawRange(0,k?ix.count:r.n)}
+const DW=Z.DW=[14,46,110];if(window.VST&&VST.on){/* встроенная видеокарта: полную сетку не рисуем и под колёсами, разница с первой ступенью до двух сантиметров */Z.D=[-1,40,110];DW[0]=-1;DW[1]=30;DW[2]=80}
 
 // --- деревья. Дальним хватает половины треугольников: лист берёзы без изгиба, ствол пятигранный, травинка из одного-двух кусков. Вершины те же, список короче
 const attr=I=>new THREE.BufferAttribute(new Uint16Array(I),1);

@@ -10,7 +10,7 @@ const v1=new V3(),v2=new V3(),v3=new V3(),v4=new V3(),v5=new V3(),Kp=new V3(),M=
 const zil=()=>DEMO._.zil,storm=()=>DEMO._.storm,tone=(...a)=>DEMO._.tone(...a),roar=k=>{RYK.go(k)||DEMO._.roar(k)},v_=()=>Math.max(0,car.speed);
 const sneg=(s,d=2.6)=>{say('Снегурочка',s,d);RADIO.say(s,'sneg')},ded=(s,d=2.6)=>{say('Дед Мороз',s,d);RADIO.say(s,'moroz')};
 const once=(k,f)=>{if(!said[k]){said[k]=1;f()}},jolt=k=>{if(!calm)shake=Math.min(.22,shake+k)},pop=(r,g,b,k)=>{if(!calm)NY.pop(r,g,b,k)};
-const thud=k=>{tone(62,30,.55,.42*k,240,'sine');tone(41,26,.8,.34*k,160,'sine');if(A&&!muted)A.thump(170,.34*k,.5);QUAKE.hit(k)};
+const thud=k=>{tone(62,30,.55,.42*k,240,'sine');tone(41,26,.8,.34*k,160,'sine');if(A&&!muted)A.thump(170,.34*k,.5);QUAKE.hit(k)},/* шаг Старого года: d метров до машины, u вбок от неё, q тряска */shag=(k,d,u,side,q=k)=>{if(window.SHAGI&&SHAGI.go(k,d,u,side))QUAKE.hit(q);else thud(q)};
 const P=(s,u,y,o)=>o.set(cx(s)+u,base(clamp(s,S0+5,S1-5),u)+y,s),por=()=>innerHeight>innerWidth;
 
 // пока великаны в кадре, надписи уходят с их лиц: на компьютере и в альбомном влево вниз, в портретном под верхние кнопки
@@ -50,7 +50,7 @@ function build(scene){sc=scene;{const e=document.createElement('style');e.textCo
   // ледяной луч и точка, где лучи упёрлись
   {const g=new THREE.CylinderGeometry(1,1,1,10,1,true).rotateX(Math.PI/2).translate(0,0,.5),mb=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false});for(const[c,o]of[[0xb8e2ff,.95],[0x2a7dff,.42]]){const m=add(new THREE.Mesh(g,mb(c,o)));m.renderOrder=6;ice.push(m)}
    const tx=canvasTex(128,128,(g,w)=>{const q=g.createRadialGradient(64,64,1,64,64,63);q.addColorStop(0,'#fff');q.addColorStop(.14,'#dff0ff');q.addColorStop(.36,'#5a86c8');q.addColorStop(.7,'#141c38');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,w,w)},false);flash=add(new THREE.Sprite(new THREE.SpriteMaterial({map:tx,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:false,toneMapped:false})));flash.renderOrder=7}
-  LOM.init({thud,tone});CLASH.build({zil,storm,tone,roar,ded,sneg,thud,pop,flash,all,sfx:(...a)=>sfx(...a),pos:o=>{o.u=zu;o.s=zs},done:clashDone,sweep},sc);DUELO.build({add})
+  LOM.init({thud,tone});CLASH.build({zil,storm,tone,roar,ded,sneg,thud,shag,pop,flash,all,sfx:(...a)=>sfx(...a),pos:o=>{o.u=zu;o.s=zs},done:clashDone,sweep},sc);DUELO.build({add})
 }
 let ring_=null;const ring=()=>ring_||(ring_=canvasTex(128,128,(g,w)=>{g.clearRect(0,0,w,w);const q=g.createRadialGradient(64,64,4,64,64,50);q.addColorStop(0,'rgba(0,0,0,.95)');q.addColorStop(.7,'rgba(0,0,0,.7)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,w,w);g.strokeStyle='#ffb02e';g.lineWidth=7;g.setLineDash([26,13]);g.beginPath();g.arc(64,64,56,0,7);g.stroke()}));
 // круг под льдину толще и ярче: на белом снегу под фарами и издали виден овалом, в середине растёт тень
@@ -110,7 +110,7 @@ function put_(yaw,dt,mode,sp,sc_=ZS){const z=zil();let X=cx(clamp(zs,S0+5,S1))+z
 const fol=(e,vt,v,lo,hi,dt,a)=>v+clamp(clamp(vt+Math.sign(e)*Math.min(Math.abs(e)*4,Math.sqrt(a*Math.abs(e))),lo,hi)-v,-a*dt,a*dt);
 const vel=(x,o,w,dt)=>o===null||Math.abs(x-o)>Math.max(2,110*dt)?w:w+((x-o)/dt-w)*(1-Math.exp(-dt*10));
 function side_(dt){if(dt<1e-4)return;uv=vel(zuT,zuW,uv,dt);zuW=zuT;zuV=fol(zuT-zu,uv,zuV,-34,34,dt,50);zu+=zuV*dt}
-function walk(target,dt,mx){const o=zs;if(dt<1e-4)return;wv=vel(target,wt,wv,dt);wt=target;zv=fol(target-zs,wv,zv,-8,mx,dt,70);zs+=zv*dt;stepD+=Math.hypot(zs-o,zuV*dt);/* вбок и назад он тоже топает */const L=1.55*ZS*UN/2;if(stepD>L){stepD-=L;sd_=-sd_;const d=Math.abs(zs-car.pos.z);thud(clamp(1.25-d/90,.25,1));const s=zs+.48*ZS*UN;P(s,zu+sd_*.5*ZS*UN,0,v1);if(d<90)for(let i=0;i<34;i++){const a=RND()*6.283,r=4+RND()*4;emit(v1.x+Math.cos(a)*r,v1.y+.4,v1.z+Math.sin(a)*r,Math.cos(a)*(4+RND()*6),1.5+RND()*4,Math.sin(a)*(4+RND()*6),.50,.58,.70,.7,.7+RND()*1.3,1.6,3.4,1.6)}return true}}
+function walk(target,dt,mx){const o=zs;if(dt<1e-4)return;wv=vel(target,wt,wv,dt);wt=target;zv=fol(target-zs,wv,zv,-8,mx,dt,70);zs+=zv*dt;stepD+=Math.hypot(zs-o,zuV*dt);/* вбок и назад он тоже топает */const L=1.55*ZS*UN/2;if(stepD>L){stepD-=L;sd_=-sd_;const d=Math.abs(zs-car.pos.z);shag(clamp(1.25-d/90,.25,1),d,zu+cx(zs)-car.pos.x,sd_);const s=zs+.48*ZS*UN;P(s,zu+sd_*.5*ZS*UN,0,v1);if(d<90)for(let i=0;i<34;i++){const a=RND()*6.283,r=4+RND()*4;emit(v1.x+Math.cos(a)*r,v1.y+.4,v1.z+Math.sin(a)*r,Math.cos(a)*(4+RND()*6),1.5+RND()*4,Math.sin(a)*(4+RND()*6),.50,.58,.70,.7,.7+RND()*1.3,1.6,3.4,1.6)}return true}}
 let sd_=1,zm=null;
 // в битве метель стоит за спинами великанов: на ней видно рога
 const stormAt=()=>{const S=storm();if(CLASH.on)return CLASH.storm(S);if(E.st===6){const s=E.SD+92;S.position.set(cx(s),base(s,0)-8,s);S.scale.set(2.5,1.75,1);S.u.k.value=.9*(1-sst(1.6,4.6,blast));S.u.fl.value=.10;return}S.scale.set(1,1,1);if(E.st===2)S.scale.set(1.35,1.2,1);const z=E.st===2?zs+26-66*sst(.85,1.45,shT):Z.z,s=clamp(z,S0+5,S1);S.position.set(cx(s),base(s,0)-6,z);S.u.k.value=E.st===7?.5:1};
@@ -171,11 +171,11 @@ function out(){const was=E.st;if(was===7)tours++;t=0;DUELO.reset();cls(0);CLASH.
 
 // ================= ПРИМЕТЫ И ВЗГЛЯД НАЗАД
 function omen(dt,ps){t+=dt;if(gz<ps-300)gz=ps-190;kill(ps+170,dt,.42);DEMO.dark.value=gz;
-  if(t<.1){RYK.warm();RADIO.mood('talk');say('Радио закашлялось','Гирлянды гаснут по одной',2.6)}
+  if(t<.1){RYK.warm();window.SHAGI&&SHAGI.warm();RADIO.mood('talk');say('Радио закашлялось','Гирлянды гаснут по одной',2.6)}
   /* гирлянда искрит, как плохая проводка: гул сети и щелчки, полторы секунды */if(t<1.5&&(tone_-=dt)<0){tone_=.09+RND()*.22;tone(100,100,.10,.10,520,'square');if(A&&!muted)A.thump(1500,.10,.03)}
   /* миг тишины, и сзади рычит кто-то размером с дом */if(t>1.4&&!rq){rq=1;RADIO.levels({radio:.22},.12)}
   if(t>1.8)once('ryk',()=>{if(!RYK.go(1.25,.86,.25))DEMO._.roar(1);thud(1);jolt(.12);if(!calm)car.v.y+=.12;say('Р-Р-Р-Р-Р','Это сзади. И это не мотор',1.6);for(let i=0;i<46;i++)emit(car.pos.x+(RND()-.5)*22,car.pos.y+5+RND()*4,ps+RND()*30,(RND()-.5),-1.5-RND()*2,(RND()-.5),.7,.78,.9,.8,.06+RND()*.12,2.2,2,.6)/* с веток осыпается снег */});
-  if((due-=dt)<0){due=Math.max(.62,1.25-t*.14);if(t<1.2||t>3.2)thud(clamp(.25+t*.17,.3,1));if(!calm)car.v.y+=.08}
+  if((due-=dt)<0){due=Math.max(.62,1.25-t*.14);if(t<1.2||t>3.2)shag(clamp(.25+t*.17,.3,1),Math.max(35,150-t*22),0,sd_=-sd_);if(!calm)car.v.y+=.08}
   if(t>3.3)once('om',()=>sneg('Это не проводка',2))}
 E.omen=()=>E.st===1&&t>1.7&&!dead;/* рык уже был: в зеркале тёмная фигура */E.pre=dt=>{if(E.st===0&&car.pos.z>1900)return true;if(E.st===0){E.st=1;t=0}return t>4.8&&(POLE.air<=0||t>7)};
 E.start=(z,r)=>{Z=z;Rx=r;E.on=true;said={};cur=null;qi=0;shots=ni=0;zt=0;near=blast=kstep=passed=0;DUELO.all=0;stepD=0;foot=top_=topS=topV=0;zu=zuT=zuV=uv=0;zy=0;zv=wv=v_();wt=zuW=null;gr.k=1;gyZ=1e9;const ps=car.pos.z;gz=Math.max(gz,ps-60);for(const q of traffic.slice())if(!q.park&&!q.keep&&q.z>ps-60&&q.z<ps+140)take(q);
@@ -183,7 +183,7 @@ E.start=(z,r)=>{Z=z;Rx=r;E.on=true;said={};cur=null;qi=0;shots=ni=0;zt=0;near=bl
   E.st=2;shT=0;zil().userData.phase&&zil().userData.phase(.93);/* удары на .15 и 1.05 с попадают в касания */E.auto=true;zs=ps-112;zu=clamp(ps_u(),-24,0)*.6;Z.z=ps-126;Z.gap=126;Rx.t=6;put_(Math.atan2(car.pos.x-cx(zs)-zu,ps-zs),0,'walk',29,Z0);/* первый же кадр взгляда назад: он уже на месте, а не там, где стоял с прошлого раза */tone(55,38,2.6,.3,200,'sine')};
 const LEN=()=>calm?2.4:3.4;E.cut=()=>{if(E.st===2)shT=99};// оглядку уже показал ролик
 function look(ps,dt){// зверь живёт в почти настоящем времени, машина едет в замедлении
-  const z=zil(),T=shT,S=storm(),d=raw*.75;zs+=raw*22*lerp(1,.45,sst(1.8,2.4,T));Z.z=zs-14;stormAt();zt+=d;S.u.k.value=lerp(.45,1,sst(.2,1.1,T));S.u.fl.value=T<1.05?.0:Math.max(0,1.5*Math.exp(-(T-1.05)*3.2))*(calm?.35:1)+(T>2?.35:0);z.userData.glow(T<1?.35:.95);put_(Math.atan2(car.pos.x-cx(zs)-zu,ps-zs),d,T>1.75?'fire':'walk',29,Z0);if(T>.15)once('s0',()=>thud(1));if(T>1.05)once('s1',()=>{thud(1);pop(.55,.7,1,.8)});if(T>2.0)once('s2',()=>{RYK.go(1.5,.8)||DEMO._.roar(1);say('Старый год','Он ещё не закончился',.95)})}
+  const z=zil(),T=shT,S=storm(),d=raw*.75;zs+=raw*22*lerp(1,.45,sst(1.8,2.4,T));Z.z=zs-14;stormAt();zt+=d;S.u.k.value=lerp(.45,1,sst(.2,1.1,T));S.u.fl.value=T<1.05?.0:Math.max(0,1.5*Math.exp(-(T-1.05)*3.2))*(calm?.35:1)+(T>2?.35:0);z.userData.glow(T<1?.35:.95);put_(Math.atan2(car.pos.x-cx(zs)-zu,ps-zs),d,T>1.75?'fire':'walk',29,Z0);if(T>.15)once('s0',()=>shag(1,30,0,1));if(T>1.05)once('s1',()=>{shag(1,25,0,-1);pop(.55,.7,1,.8)});if(T>2.0)once('s2',()=>{RYK.go(1.5,.8)||DEMO._.roar(1);say('Старый год','Он ещё не закончился',.95)})}
 E.shot=dt=>{if((CLASH.on||CLASH.back>0)&&(state==='play'||state==='pause')){shake*=Math.exp(-dt*7);return CLASH.shot(dt)}if(E.st!==2||state!=='play'&&state!=='pause')return false;const c=car,T=shT,L=LEN(),y=roadYaw(c.pos.z),p=por(),k=calm?.6:clamp(T/L,0,1),fx=Math.sin(y),fz=Math.cos(y),d=(p?11.5:9.2)-1.6*k,o=(p?1.4:3.1)-.8*k;
   cam.position.set(c.pos.x+fx*d+fz*o,0,c.pos.z+fz*d-fx*o);cam.position.y=Math.max(c.pos.y+.35,height(cam.position.x,cam.position.z)+.75);const z=zil(),h=calm?.6:sst(.7,2.0,T);v1.copy(c.pos);v1.y+=1.3;v2.copy(z.position);v2.y+=Z0*lerp(.35,.52,h);v3.copy(v1).sub(cam.position).normalize();v4.copy(v2).sub(cam.position).normalize();v3.lerp(v4,lerp(.30,.66,h)).add(cam.position);
   /* v3 всего в метре от камеры: сдвиг до lookAt крутил взгляд, поэтому качаем после и гасим shake здесь же */shake*=Math.exp(-dt*7);cam.up.set(0,1,0);cam.lookAt(v3);if(!calm)cam.position.y+=QUAKE.y*.6;const f=p?64:lerp(44,54,h);cam.fov=f;cam.updateProjectionMatrix();camA=null;return true};
@@ -198,7 +198,7 @@ const CAM={3:[.8,.3,.5,3],4:[2,.7,.8,7],over:[3.6,-.2,4.6,15],lob:[2,1,1,8],5:[3
 function frame_(dt,ps){let c=E.on?CAM[cur&&CAM[cur.k]?cur.k:E.st]||[0,0,0,0]:[0,0,0,0],up=c[2];let fv=c[3];if(E.st===6&&near>.2){const d=Math.max(30,E.SD-ps+10);if(!passed)fv=lerp(17,por()?6:-9,sst(80,235,d));up=clamp(Math.atan2(MS*1.12,d),.05,.36)*11}if(E.st===6&&passed)up=1.2;const k=1-Math.exp(-dt*1.5),p=por()?.7:1;E.d+=(c[0]-E.d)*k;E.h+=(c[1]-E.h)*k;E.up+=(up-E.up)*k;E.f+=(fv*p-E.f)*k;if(!E.on&&Math.abs(E.f)<.01)E.d=E.h=E.up=E.f=0}
 
 // ================= ШАГ
-E.step=(dt,play)=>{const ps=car.pos.z,v=v_();/* едешь тихо: до нот ещё далеко, подсказываем, что впереди */if(play&&!dead&&E.st===9&&!E.on&&DEMO.st===2&&ps<3070&&v<14&&(t+=dt)>4)once('q3',()=>sneg('Слышишь? Впереди гирлянды настраивают',2.4));if(play&&E.st===0&&DEMO.st===1&&!dead&&ps>A0&&ps<1900&&!NOTES.on){E.st=1;t=0;due=.3;RYK.warm()}
+E.step=(dt,play)=>{const ps=car.pos.z,v=v_();/* едешь тихо: до нот ещё далеко, подсказываем, что впереди */if(play&&!dead&&E.st===9&&!E.on&&DEMO.st===2&&ps<3070&&v<14&&(t+=dt)>4)once('q3',()=>sneg('Слышишь? Впереди гирлянды настраивают',2.4));if(play&&E.st===0&&DEMO.st===1&&!dead&&ps>A0&&ps<1900&&!NOTES.on){E.st=1;t=0;due=.3;RYK.warm();window.SHAGI&&SHAGI.warm()}
   if(E.st===1){if(DEMO.st===1&&play)omen(dt,ps)}if(rq===1&&(E.st!==1||t>4.5||dead)){rq=2;if(E.st<2)RADIO.levels({radio:1},.4)}
   if(DEMO.st!==2)feet(0);/* дальше у него другие хозяева: площадь, небо */
   if(!E.on){if(E.d||E.f)frame_(dt,ps);if(E.st===1&&(lampT-=dt)<0){lampT=.1;lamps()}if(shade.visible)stepShade(dt);if(air>0)level(dt);return}

@@ -5,10 +5,8 @@ window.MAN_=(n,f,o)=>window.LYUDI?LYUDI.make(n,o):f();// нет файла мо�
 window.LYUDI=typeof SCAN==='undefined'||!SCAN.lyudi?null:(()=>{
 const D=SCAN.lyudi,T={},GEO={},TXL={},PI=Math.PI,sin=Math.sin,cos=Math.cos;
 let sd=29;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;// свой жребий: общий RND не трогаем, чтобы дорога не менялась
-const bin=(s,C)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new C(a.buffer)};
-for(const m of'dn'){const t=TXL[m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=4;const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle=m==='d'?'#6b5f58':'#8080ff';x.fillRect(0,0,2,2);t.image=c;t.needsUpdate=true;
-  const im=new Image(),ok=()=>{t.image=im;t.needsUpdate=true;t.up_=1};im.src=`scan/${typeof LEGKO!=='undefined'&&LEGKO?'m/':''}lyudi_${m}.jpg`;im.decode?im.decode().then(ok,()=>{im.onload=ok}):im.onload=ok}
-let tr=0;const send=()=>{const R=window.GAME&&GAME.R,t=R&&Object.values(TXL).find(t=>t.up_===1);if(t){t.up_=2;R.initTexture(t)}if(++tr<240&&Object.values(TXL).some(t=>t.up_!==2))setTimeout(send,200)};setTimeout(send,420);
+const bin=(s,C)=>RASP.bin(s,C);
+for(const m of'dn'){const t=TXL[m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=4;KART.pozd(t,'lyudi_'+m,{c:m==='d'?'#6b5f58':'#8080ff'})}/* до картинки ровный цвет или миниатюра, см. kart.js */
 // свет: на снегу человек против фонаря превращался в силуэт. Добавлен слабый свет от зрителя и холодный отсвет снега снизу
 const lit=s=>{s.uniforms.uLv=U.lv;s.fragmentShader='uniform float uLv;\n'+s.fragmentShader.replace('#include <aomap_fragment>',`{float f_=max(dot(geometry.normal,geometry.viewDir),0.),k_=smoothstep(60.,8.,length(vViewPosition));vec3 u_=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;reflectedLight.indirectDiffuse+=diffuseColor.rgb*(vec3(.92,.96,1.06)*(.05+.17*f_)*(.6+.4*k_)+vec3(.05,.065,.09)*(.5-.5*dot(geometry.normal,u_)))*mix(1.,1.7,smoothstep(.2,1.,uLv));/* под фарами вплотную краски не выгорают */float m_=max(reflectedLight.directDiffuse.r,max(reflectedLight.directDiffuse.g,reflectedLight.directDiffuse.b))/.27;reflectedLight.directDiffuse/=sqrt(1.+m_*m_);}\n#include <aomap_fragment>`)};
 const mk=o=>{const m=std({snow:.30,map:TXL.d,normalMap:TXL.n,roughness:.88,metalness:0,...o});m.onBeforeCompile=lit;m.customProgramCacheKey=()=>'lyudi'+!!o.skinning;return m};

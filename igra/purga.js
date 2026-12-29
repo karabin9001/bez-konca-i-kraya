@@ -99,5 +99,5 @@ P.step=()=>{if(fl){fl.visible=NY.on&&flakes.visible;if(NY.on)flakes.visible=fals
   K.y=Math.max(4,Math.min(wide(z)-Math.abs(u)-6,z-S0-74,S1-94-z,F*.32));P.u.kQ.value=post.q>1?9:post.q?7:5;
   {const m=NY.mor,M=P.u.kM.value;if(m&&m.visible)M.set(m.position.x,Math.max(m.position.y,base(clamp(m.position.z,S0,S1-10),0)),m.position.z,m.scale.x);else M.w=0}
   if(!fl||!fl.visible)return;const q=fl.material.uniforms;q.k.value=clamp(sn*(1+1.1*ed),0,1);q.cam.value.copy(p);cam.getWorldDirection(fw);fw.y=0;
-  q.fx.value.set((calm?.35:.6)+.7*P.gust,.9*sst(3,13,Math.abs(car.speed)),calm?.004:.019,sl);fl.geometry.setDrawRange(0,Math.floor(FN*(post.q>1?1:post.q?.7:.42))*6)};
+  q.fx.value.set((calm?.35:.6)+.7*P.gust,.9*sst(3,13,Math.abs(car.speed)),calm?.004:.019,sl);fl.geometry.setDrawRange(0,Math.floor(FN*(post.q>1?1:post.q?.7:VST.on?.28:.42))*6)};
 P._={get T1(){return T1},get T2(){return T2},wide,get fl(){return fl},vc,W_,set wt(v){wt=v},get wt(){return wt}};return P})();

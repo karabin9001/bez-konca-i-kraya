@@ -6,11 +6,9 @@ window.KRYLO=typeof SCAN==='undefined'||!SCAN.krylo?null:(()=>{
 const K=SCAN.krylo,T={g:null,k:0,spin:0,on:0,lamp:1/* гирлянда и концевые: 0..1 */,hide:0/* 1 прячет всё */},B={},BN=[...K.bones,['gus',[0,1.165,0]],['bar',[0,1.087,0]],['dvr',[0,.6,0]],['blA',[0,.77,2.1]],['blB',[0,.67,2.1]]],N=BN.map(b=>b[0]),PV={};for(const[n,p]of BN)PV[n]=new V3(...p);
 let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647; // свой жребий: общий RND не трогаем, чтобы дорога не менялась
 let G,ms=[],pts,disc,ez=0,a0=0,vL=0,wv=0,mv=0,drop=0,md=0,ls=0,rev=0,prime=0,ex=0,ey=0,puff=0,fl=0,u_=0,ot=9,pw=0;
-const bin=(s,C)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new C(a.buffer)};
+const bin=(s,C)=>RASP.bin(s,C);
 // ================= КАРТИНКИ: грузятся сами, не пришла картинка, значит просто ровный цвет. В видеокарту уходят по одной ещё в меню
-const TXK={};for(const a of'ab')for(const m of'dno'){const t=TXK[a+m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=m==='o'?1:8;const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle=m==='d'?'#8a4a34':m==='n'?'#8080ff':'#ff8c00';x.fillRect(0,0,2,2);t.image=c;t.needsUpdate=true;
-  const im=new Image(),ok_=()=>{t.image=im;t.needsUpdate=true;t.up_=1},ok=()=>window.PLAV&&PLAV.later?PLAV.later(t,ok_):ok_()/* телефону картинка нужна только к концу дороги, см. plavno.js */;im.src=`scan/${typeof LEGKO!=='undefined'&&LEGKO?'m/':''}krylo_${a}_${m}.jpg?v=31`;im.decode?im.decode().then(ok,()=>{im.onload=ok}):im.onload=ok}
-let tr=0;const send=()=>{const R=window.GAME&&GAME.R,t=R&&Object.values(TXK).find(t=>t.up_===1);if(t){t.up_=2;R.initTexture(t)}if(++tr<240&&Object.values(TXK).some(t=>t.up_!==2))setTimeout(send,200)};setTimeout(send,300);
+const TXK={};for(const a of'ab')for(const m of'dno'){const t=TXK[a+m]=new THREE.Texture();if(m==='d')t.encoding=THREE.sRGBEncoding;t.anisotropy=m==='o'?1:8;KART.pozd(t,`krylo_${a}_${m}`,{c:m==='d'?'#8a4a34':m==='n'?'#8080ff':'#ff8c00',later:1})}/* до картинки ровный цвет или миниатюра, см. kart.js */
 
 // ================= СБОРКА
 function build(){G=new THREE.Group();G.visible=false;car.g.add(G);

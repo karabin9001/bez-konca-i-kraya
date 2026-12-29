@@ -200,8 +200,8 @@ void main(){if(kind==1.&&dot(dA.xyz,vW)+dA.w>0.&&dot(dB.xyz,vW)+dB.w<0.)discard;
 const SG=window.SNEG_GEO&&!/[?&]people=old/.test(location.search)?window.SNEG_GEO:null;
 const EYE=[.0362,.1560,.0546],RE=.0262,YMO=.1080,HROOT=[0,.061,-.112],DY=-.014,SHN=3,NJ=8; // центр глаза, радиус, корень косы (от шеи), слои меха, суставы
 const TX={};let GN=null;
-if(SG){const SM=matchMedia('(pointer:coarse)').matches;for(const k of['d','n','o']){const t=TX[k]=new THREE.Texture();t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;const im=new Image();im.onload=()=>{let p=im;if(SM&&k!=='d'){p=document.createElement('canvas');p.width=im.width/2;p.height=im.height/2;p.getContext('2d').drawImage(im,0,0,p.width,p.height)}t.image=p;t.needsUpdate=true;TX.n_=(TX.n_||0)+1};im.src=SG.tex[k]}}
-function buildN(){if(GN)return GN;const t0=performance.now(),bin=(s,T)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer)};
+if(SG)for(const k of['d','n','o']){const t=TX[k]=new THREE.Texture();t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;KART.pozd(t,'sneg_'+k)}/* картинки догружаются, см. kart.js */
+function buildN(){if(GN)return GN;const t0=performance.now(),bin=(s,T)=>RASP.bin(s,T);
   GN=SG.g.map(D=>{const n=D.n,p=bin(D.p,Int16Array),m=bin(D.m,Int8Array),j=bin(D.j,Uint8Array),f=bin(D.f,Int8Array),s=bin(D.s,Int8Array),q=bin(D.q,Int8Array),u=bin(D.u,Uint16Array),I=bin(D.i,Uint16Array);
     // мех: те же вершины ещё три раза, длину даёт шейдер
     const fv=[],mp=new Int32Array(n);for(let i=0;i<n;i++)if(f[i*4+3]>0){mp[i]=fv.length;fv.push(i)}const c=n+fv.length*SHN,P=new Float32Array(c*3),N=new Int8Array(c*4),J=new Uint8Array(c*4),F=new Int8Array(c*4),S=new Int8Array(c*4),Q=new Int8Array(c*4),U=new Uint16Array(c*2);

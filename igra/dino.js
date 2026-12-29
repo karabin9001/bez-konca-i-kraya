@@ -183,12 +183,12 @@ function rex(){const g=rexG(),{S,B}=skel(RD,g,rexM()),R=new THREE.Group(),leg=le
 const ZD=bones([['pelvis','',0,1.45,-.10],['chest','pelvis',0,1.95,-.02],['neck1','chest',0,2.66,.10],['neck2','neck1',0,2.92,.24],['head','neck2',0,3.10,.42],['jaw','head',0,2.90,.52],
   ['tail1','pelvis',0,1.18,-.62],['tail2','tail1',0,.78,-1.22],['tail3','tail2',0,.42,-1.90],['tail4','tail3',0,.22,-2.66],['tail5','tail4',0,.17,-3.40],
   ...LR.flatMap((s,i)=>{const k=i?-1:1;return[['thigh'+s,'',k*.46,1.36,-.06],['shin'+s,'thigh'+s,k*.60,.84,.30],['foot'+s,'shin'+s,k*.60,.34,-.12],['toe'+s,'foot'+s,k*.60,.11,.10],['arm'+s,'chest',k*.74,2.46,.06],['hand'+s,'arm'+s,k*1.02,1.88,.16]]})]);
-const gbin=(k,T)=>{const b=atob(GOD_GEO[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer)};
+const gbin=(k,T)=>RASP.bin(GOD_GEO[k],T);
 function zillaG(){return once('zil',()=>{const D=GOD_GEO,g=new THREE.BufferGeometry(),p=gbin('p',Int16Array),P=new Float32Array(p.length),ord=Object.keys(ZD),j=gbin('j',Uint8Array),re=D.bones.map(n=>ord.indexOf(n)),A=(n,a,z,q)=>g.setAttribute(n,new THREE.BufferAttribute(a,z,q));
   for(let i=0;i<p.length;i++)P[i]=p[i]*D.s/32767;for(let i=0;i<j.length;i++)j[i]=re[j[i]];A('position',P,3);A('normal',gbin('n',Int8Array),3,true);A('uv',gbin('u',Uint16Array),2,true);A('aV',gbin('a',Uint8Array),4,true);A('skinIndex',j,4);A('skinWeight',gbin('w',Uint8Array),4,true);
   g.setIndex(new THREE.BufferAttribute(gbin('i',D.big?Uint32Array:Uint16Array),1));g.computeBoundingSphere();g.boundingSphere.radius*=1.35;g.computeBoundingBox();return g})}
-// картинки лежат в god.js; на телефоне вдвое меньше
-const gtex=(k,srgb)=>once('gt'+k,()=>{const t=new THREE.Texture(),im=new Image(),sm=matchMedia('(pointer:coarse)').matches;if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=8;im.onload=()=>{let c=im;if(sm){c=document.createElement('canvas');c.width=im.width/2;c.height=im.height/2;c.getContext('2d').drawImage(im,0,0,c.width,c.height)}t.image=c;t.needsUpdate=true};if(k==='t')t.wrapS=t.wrapT=THREE.RepeatWrapping;im.src='data:image/webp;base64,'+GOD_GEO.im[k];return t});
+// картинки: scan/god_*.webp, на телефоне вдвое меньше (scan/m), догружаются, см. kart.js
+const gtex=(k,srgb)=>once('gt'+k,()=>{const t=new THREE.Texture();if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=8;if(k==='t')t.wrapS=t.wrapT=THREE.RepeatWrapping;return KART.pozd(t,'god_'+k,{c:{d:'#4e6575',m:'#de9509',t:'#717e0a'}[k]})});
 // aV: пасть, затенение, иней/блеск льда, оттенок. Картинка m: затенение, грубость, свечение (корень)
 const zillaM=uC=>once(uC?'mzilp':'mzil',()=>{const tQ=gtex('t'),tM=gtex('m');const m=std({map:gtex('d',1),normalMap:gtex('n'),roughness:1,skinning:!uC,snow:'0.',frost:'.34*smoothstep(.60,1.05,normalize(vM).y+(gq.g-.5)*1.5)*(1.-vV.x)'});m.name='dino_zilla';
   m.onBeforeCompile=s=>{s.uniforms.tQ={value:tQ};s.uniforms.tM={value:tM};s.uniforms.uG=GLOW;s.uniforms.uTd=U.t;s.uniforms.uF=FIRE;

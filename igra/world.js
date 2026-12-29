@@ -107,7 +107,59 @@ const offroad=(u,s=0)=>{if(u>23&&s>3800&&s<4080&&window.DVOR)return DVOR.off(s,u
 
 // --- земля и асфальт
 const WX={rain:0,wet:.45,sun:1},UW_={value:.45};
+// земля для ступени «встроенная видеокарта» (VST, sheid.js): те же снег, полотно, колеи, разметка и ямы, но шум берём из готовых картинок снега, а не считаем. Имена переменных прежние: сюда вставляют своё snow.js и yamy.js
+function terrainV(m){m.zemlya=1;m.onBeforeCompile=s=>{s.uniforms.uT=U.t;s.uniforms.uCar=U.car;s.uniforms.uCy=U.carY;s.uniforms.uWet=UW_;s.uniforms.uRn=U.rain;s.uniforms.uPz=PURGA.pz;s.uniforms.uKn=PURGA.u.kN;s.uniforms.uGr=U.gr;s.uniforms.uGt=U.gt;snowU(s);s.uniforms.tLd={value:TX.leaf_d};
+    s.vertexShader='attribute float hol;attribute vec2 us;varying float vH;varying vec3 vW;varying vec2 vS;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvH=hol;vW=position;vS=us;');
+    s.fragmentShader='varying float vH;varying vec3 vW;varying vec2 vS;uniform float uT,uCy,uWet,uRn,uGt;uniform vec4 uCar,uPz,uGr;uniform sampler2D tLd,uKn;\n#define ZEMLYA_\n'+GL+SNGL+`
+     float bar_(float x,float w,float f){return 1.-smoothstep(w-f,w+f,abs(x));}
+     float crk(vec2 p){vec4 c=texture2D(uS2,p*.21);return abs(c.z*1.5-.75+(c.w-.5)*.2);}\n`+s.fragmentShader
+     .replace('#include <color_fragment>',`
+      vec2 p=mod(vW.xz+512.,vec2(1024.)),q=vS,pf=vec2(vS.x+8.,mod(vS.y,32.));float a=abs(q.x),vd=length(vViewPosition),fw=max(fwidth(q.x),.002);
+      float pz=smoothstep(3886.-5.,3886.+5.,q.y)*(1.-smoothstep(4014.-5.,4014.+5.,q.y)),ed=18.*pz,pf0=1.-pz;vec2 e1=q-vec2(-9.4,3930.);float ra_=max(length(e1),1.);// площадь накатана кругами у ёлки: та же одна выборка, только по расстоянию. На стыке с дорогой рисунок гаснет (kr_)
+      vec4 f_=texture2D(uS1,vW.xz*.61),v_=texture2D(uS2,mat2(.103,-.036,.036,.103)*vW.xz),r_t=texture2D(uS2,pz>.5?vec2(p.x*.05-p.y*.03,ra_*.27):vec2(q.y*.061+q.x*.02,q.x*.31+q.y*.0013));vec2 rd_=r_t.xy*2.-1.;if(pz>.5)rd_=e1.yx*(rd_.y/ra_);
+      float n1=v_.z,n2=mix(f_.z,.5,.6*pz)/* на площади одно пятно без полос читалось узором */,nb=vColor.b;
+      float as=1.-smoothstep(-.05,.05,a-ed-5.5+(n2-.5)*.5),xr=abs(a-1.88)-.74,fk=smoothstep(9.,28.,vd);
+      float rb=0.;if(pz>.01){// резина от пятаков: места те же, что у полной; кольца считаем только рядом с кольцом
+       vec2 e=vec2(a-14.,abs(q.y-3949.)-31.);float r=length(e);if(abs(r-7.)<2.6){float th=atan(e.y,e.x);for(int k=0;k<4;k++){float fk=float(k),o=(vn(vec2(th*1.3+fk*9.,fk*3.))-.5)*1.7;rb+=(1.-smoothstep(.07,.16,abs(r-7.+o+(mod(fk,2.)-.5)*1.25)))*smoothstep(.25,.6,vn(vec2(th*2.5+fk*5.,fk*7.+2.)));}}
+       if(a<12.){vec2 z=vec2(q.x,q.y-(q.y<3949.?3918.:3980.));for(int k=0;k<2;k++){float d=dot(z,vec2(.5,k==0?-.866:.866));if(abs(d)<1.7)rb+=(1.-smoothstep(.08,.2,abs(abs(d+(vn(vec2(q.x*.2,float(k)))-.5)*1.6)-.6)))*.7;}}rb=min(rb,1.)*pz;}
+      vec3 nt=vec3(0.,0.,1.);float sm=0.,ln=0.,trk=0.,hd=0.,ice=0.,film=0.,damp=0.;
+      if(uSn<.995){// лето: листва, трава, обочина, асфальт с заплатами и разметкой
+       vec3 lef=textureLod(tLd,p/3.,log2(1.+vd*.5)).rgb;lef*=lef;float ll=dot(lef,vec3(.3,.6,.1)),far=smoothstep(12.,60.,vd);vec3 forestc=mix(vec3(ll),lef,.85)*vec3(1.0,.86,.60)*(.7+.5*nb),grs=mix(vec3(.20,.17,.065),vec3(.095,.125,.036),smoothstep(.2,.55,nb*.7+n1*.4))*(.45+mix(ll*5.5,.62,far)+.45*(n2-.4))*mix(.66,.95,far),soil=vec3(.115,.088,.062)*(.6+.8*n2);
+       sm=smoothstep(.4,.6,vColor.g+(n1-.5)*.7);vec3 gnd=mix(mix(forestc,grs,smoothstep(.35,.65,vColor.r+(n1-.5)*.5)),soil,sm);float gv=1.-smoothstep(6.7,8.1,a-ed+(n1-.5)*2.2);gnd=mix(gnd,mix(vec3(.17,.145,.115),vec3(.247,.233,.214),.22+.55*f_.w)*(.80+.30*n2)/* щебень: камушки из комков той же картинки. Крупные пятна двух красок читались остатками снега */,gv);
+       vec3 asp=vec3(.092,.091,.090)*(.72+.42*nb+.3*n1)*(.72+.56*n2);vec2 cell=vec2(floor(q.x/1.88+100.),floor(q.y/7.)),ce=vec2(fract(q.x/1.88+100.)-.5,fract(q.y/7.)-.5);asp=mix(asp,vec3(.048,.048,.050)*(.8+.5*n2),step(.80,h2t(cell))*(1.-smoothstep(.40,.42,abs(ce.x)+(n2-.5)*.05))*(1.-smoothstep(.40,.42,abs(ce.y)))*.85);
+       trk=exp(-xr*xr*11.);asp*=(1.-.20*trk)*(1.-.72*rb);asp=mix(asp,vec3(.13,.108,.08)*(.6+.6*n2),smoothstep(4.7,5.6,a-ed+(n1-.5)*.9)*.75);
+       ln=max(bar_(a-3.75,.065,fw),bar_(q.x,.07,fw)*max(step(1380.,q.y)*step(q.y,1560.),1.-smoothstep(4.-.05,4.+.05,mod(q.y,12.))))*smoothstep(.16,.52,n2*.55+n1*.5+.06-.10*trk)*mix(1.,.25,pz)*smoothstep(.05,.0,vH);asp=mix(asp,vec3(.50,.50,.47)*(.8+.25*n2),ln*.86);
+       hd=smoothstep(.06-.045*fk,.30-.20*fk,vH+(n2-.5)*.18*(1.-fk));asp=mix(asp,vec3(.27,.25,.215)*(.55+.75*n2),smoothstep(.015,.07,vH+(n2-.5)*.05)*(1.-hd)*.8);asp=mix(asp,vec3(.040,.031,.023)*(.3+.9*n2),hd);
+       nt.xy=(f_.xy*2.-1.)*mix(.8,.35,as);diffuseColor.rgb=mix(gnd,asp,as);
+       float wz_=mix(smoothstep(.40,.80,max(uWet,uRn*1.2)),1.,uZs.w);film=as*max(smoothstep(.62-.34*uWet,.74-.30*uWet,n1*.7+trk*.10)*step(.02,uWet)*min(1.,wz_*4.)*(1.-.8*ln),smoothstep(.50,.62,vH+(n2-.5)*.06));damp=clamp(uWet*1.1-.25*(n1-.5),0.,1.)*wz_;diffuseColor.rgb*=mix(1.,mix(.74,.58,as),damp)*(1.-(.38+.30*hd*as)*film);}
+      float sn=0.,hS=.5,iz_=0.;if(uSn>.995&&as<.004&&vH<.004){/* целина: одна краска, без колеи и льда */sn=1.;hS=f_.z*.42+v_.z*.58;nt.xy=((f_.xy*2.-1.)*.42+mat2(.103,-.036,.036,.103)*(v_.xy*2.-1.)*5.7)*(.67+.60*uNt*uZs.z);diffuseColor.rgb=snC_(hS)*(.93+.14*(n1*.55+n2*.45))*(1.+uNt*(.86*uZs.y*(hS-.5)));}else if(uSn>.002){float nS=n1*.55+n2*.45,rut=as*exp(-xr*xr*13.7)*pf0,cv=mix(1.12,.80-.64*rut*mix(.50,1.,smoothstep(.35,.60,r_t.z))-.35*rb,as)+(nS-.5)*mix(.3,.75,as),
+        hl_=as*smoothstep(.05-.03*fk,.20-.09*fk,vH+(n1-.5)*.16*step(.004,vH)+(n2-.5)*.08);cv+=.5*as*smoothstep(.0,.03,vH)*(1.-hl_);sn=(1.-hl_*.96)*smoothstep(.30,.62,cv*(.35+.65*uSn)-.75*(1.-uSn))*smoothstep(0.,.25,uSn);
+       float b_=.8*as,pl=smoothstep(.40,.65,r_t.z),ed_=as*pf0*smoothstep(4.55,5.5,a+(n1-.5)*.8),rg_=as*pf0*exp(-(abs(xr)-.37)*(abs(xr)-.37)*82.),lo_=clamp(ed_+rg_*.7,0.,1.),P_=max(uZd.z,pz);
+       vec4 L_=vec4((f_.xy*2.-1.)*mix(.42,.80,b_)+(mat2(.103,-.036,.036,.103)*(v_.xy*2.-1.))*(5.7*(1.-.8*b_)),mix(f_.z*.42+v_.z*.58,f_.z,b_),f_.w);L_.z=mix(L_.z,.31+.32*f_.z+.07*v_.z,pz);vec3 sc_=mix(vec3(0.,0.,L_.z),vec3(rd_,r_t.z),mix(.18+.62*smoothstep(.42,.58,n1),.62+.23*smoothstep(.42,.58,n1),pz)*abs(pz*2.-1.));
+       float hP=mix(sc_.z*.55+L_.z*.45,L_.z,lo_);vec3 pk=mix(mix(vec3(.440,.451,.467),vec3(.385,.402,.428),P_),mix(vec3(.508,.517,.530),vec3(.560,.570,.585),P_),smoothstep(.28,.72,hP+(nS-.5)*.5));
+       pk=mix(pk,vec3(.350,.350,.352)*(.75+.5*hP),clamp(rut*.8+rb*.6+mix(.12,.30,P_)*(1.-nS),0.,1.)*(1.-lo_))*(1.-.13*pl*(1.-lo_));pk*=mix(vec3(1.),mix(vec3(.92,.96,1.02),vec3(.955,.965,.985),uZs.x),uNt*(1.-lo_))*(1.+.14*pz*uNt);
+       pk=mix(pk,snC_(.25+.65*L_.z)*vec3(.93,.92,.905),lo_*.75);pk=mix(snC_(L_.z)*(.93+.14*nS)*(1.+uNt*(.86*uZs.y*(L_.z-.5))),pk,as);hS=mix(L_.z,hP,as);
+       iz_=rut*uSn*(1.-hl_);diffuseColor.rgb=mix(diffuseColor.rgb*mix(1.,.8,uSn),vec3(.168,.177,.192)*(.70+.6*L_.z)*(1.-.88*rb),max(iz_*(.38+.52*smoothstep(.35,.6,r_t.z)),step(.995,uSn)));iz_*=1.-sn;diffuseColor.rgb=mix(diffuseColor.rgb,pk,sn);
+       vec2 rn=mix(L_.xy,vec2(sc_.y*.42,sc_.x*.05)+L_.xy*mix(.70,.28,pl),as*(1.-lo_));rn=mix(rn,L_.xy*1.5,lo_)*mix(.67+.60*uNt*uZs.z,mix(.80,1.25,P_),as);nt=mix(nt,vec3(rn,1.),sn);nt.xy*=1.-.85*iz_;nt.x-=sign(q.x)*sign(a-1.88)*xr*3.7*exp(-xr*xr*13.7)*.55*as*pf0*uSn*smoothstep(40.,12.,vd);
+       diffuseColor.rgb*=1.-(.45+.3*fk)*hl_*uSn;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15,.172,.21)*(.6+.7*n2),hl_*uSn*.72);film*=1.-sn;ice=sn*as;`+PURGA.snake+`}
+      if(q.x>200.){float t_=abs(q.x-300.),fr=smoothstep(4352.,4366.,q.y)*min(1.,vColor.g*1.25),r_=exp(-(t_-.74)*(t_-.74)*22.7)*fr,w_=smoothstep(3.3,2.2,t_+(n1-.5)*1.4)*fr;diffuseColor.rgb*=1.-(.16*w_+r_*(.27+.05*sin(q.y*21.)*smoothstep(16.,5.,vd)))*mix(.5,1.,uSn);nt.y+=r_*cos(q.y*21.)*.10*smoothstep(16.,5.,vd);}
+      if(vH<-.01){float gk=smoothstep(.05,.35,-vH)*(1.-as),bu=gk*smoothstep(.56,.40,hS*.45+n1*.55),kf=smoothstep(.034,.012,fw)*bu,w=6.2832/.13;diffuseColor.rgb*=1.-(gk*.07+bu*.06+kf*.035*sin(q.x*w))*mix(.6,1.,uSn);nt.xy*=1.-.45*bu;nt.x+=kf*cos(q.x*w)*.18;diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.30,.13,.05),vec3(.62,.13,.07),uSn)*(.7+.5*n2),smoothstep(.55,.85,-vH+(n2-.5)*.12)*(1.-as)*.8);}
+      vec2 cd=vW.xz-uCar.xy;float und=0.;if(dot(cd,cd)<12.){cd=abs(vec2(cd.x*uCar.w-cd.y*uCar.z,cd.x*uCar.z+cd.y*uCar.w));float up_=uCy-vW.y;und=(1.-smoothstep(.45,1.15,cd.x))*(1.-smoothstep(1.2,2.15,cd.y))*(1.-smoothstep(.7,1.5,up_));vec2 wd=(cd-vec2(.71,1.1))*vec2(4.2,2.5);und=max(und*.9,exp(-dot(wd,wd))*(1.-smoothstep(.7,1.1,up_)));und=max(und,.62*smoothstep(.85,1.5,up_)*(1.-smoothstep(2.4,5.5,up_))*(1.-smoothstep(.35,1.5,cd.x))*(1.-smoothstep(1.2,2.7,cd.y)));diffuseColor.rgb*=1.-.8*und;}`)
+     .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(mix(mix(.92,mix(.82,.42-.10*trk,damp),as),.04,film),.93,sn);roughnessFactor=mix(roughnessFactor,.17,iz_);')
+     .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n      {vec2 g=-nt.xy*mix(1.5,.8,as)*(1.-.94*film);normal=normalize(normal+(viewMatrix*vec4(-g.x,0.,-g.y,0.)).xyz);}')
+     .replace('#include <aomap_fragment>',`#include <aomap_fragment>
+      if(vH<-.01){vec3 q_=reflectedLight.directDiffuse;float x_=max(q_.r,max(q_.g,q_.b))/.40;x_*=x_;reflectedLight.directDiffuse/=mix(1.,sqrt(sqrt(1.+x_*x_)),smoothstep(.01,.2,-vH));}
+      // искры на снегу: здесь их нет, а свет в толще прежний
+      if(sn>.01){reflectedLight.directDiffuse=snMax_(reflectedLight.directDiffuse,dot(diffuseColor.rgb,vec3(.333)),hS,sn);snLit_(reflectedLight.directDiffuse,reflectedLight.indirectDiffuse,sn,hS);
+if(uNt*as*uZd.w>.01){vec3 d_=reflectedLight.directDiffuse,i_=reflectedLight.indirectDiffuse;reflectedLight.indirectDiffuse=mix(i_,vec3(dot(i_,vec3(.25,.55,.20)))*vec3(1.015,.985,1.01),uZd.w*uNt*as*uSn*(1.-smoothstep(.0,.3,(d_.r-d_.b)/(d_.r+1e-4))*smoothstep(.0,.6,d_.g/(i_.g+d_.g+1e-4))));}
+if(uGt>.01&&a<30.){// цветные отсветы гирлянд
+vec2 g_=q.y-uGr.xz;g_*=g_;float k_=dot(exp(-g_*.075),uGr.yw)*smoothstep(11.,7.,a),e_=q.x/1.55;if(pz>.01){vec2 z=q-vec2(-9.4,3918.);float r=length(z),o_=floor(r/2.1),y_=r/2.1-o_-.5;if(r<17.){k_+=.36*pz*smoothstep(16.,8.,r)*smoothstep(3.,5.,r)*(1.-4.*y_*y_)*(1.-4.*y_*y_);e_=atan(z.y,z.x)*floor(o_*1.05+1.)+o_*.5;}}
+if(k_>.01){float i_=floor(e_),x_=e_-i_-.5,m=mod(i_,5.);vec3 c_=m<.5?vec3(1.,.13,.07):m<1.5?vec3(1.,.52,.12):m<2.5?mix(vec3(.13,.92,.30),vec3(1.,.40,.16),pz):m<3.5?vec3(.14,.42,1.):vec3(1.,.78,.46);reflectedLight.directDiffuse+=diffuseColor.rgb*c_*(k_*uGt*(1.-4.*x_*x_)*(1.-4.*x_*x_)*(.75+.25*sin(uT*2.6+i_*1.9))*sn*(.35+1.3*hS)*.95);}}}
+      reflectedLight.directSpecular=mix(min(reflectedLight.directSpecular,vec3(.08+.4*uRn)),min(reflectedLight.directSpecular,vec3(.22))*(1.-iz_),uSn);`)
+     .replace('#include <tonemapping_fragment>','if(film+damp>.01){float nv=clamp(dot(geometry.viewDir,normal),0.,1.);gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor*1.02,(1.-und)*(film*(.03+.72*pow(1.-nv,4.))+as*damp*(1.-film)*(1.-.8*sn)*.42*pow(1.-nv,6.)));}\n#include <tonemapping_fragment>')};
+  return m}
 function terrainMat(){const m=std({vertexColors:true,roughness:1,snow:0});
+  if(VST.on)return terrainV(m);
   m.onBeforeCompile=s=>{s.uniforms.uT=U.t;s.uniforms.uCar=U.car;s.uniforms.uCy=U.carY;s.uniforms.uWet=UW_;s.uniforms.uRn=U.rain;s.uniforms.uPz=PURGA.pz;s.uniforms.uKn=PURGA.u.kN;s.uniforms.uGr=U.gr;s.uniforms.uGt=U.gt;KOL.uni(s);snowU(s);for(const[k,t]of[['tLd','leaf_d'],['tLn','leaf_n']])s.uniforms[k]={value:TX[t]};
     s.vertexShader='attribute float hol;attribute vec2 us;varying float vH;varying vec3 vW;varying vec2 vS;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvH=hol;vW=position;vS=us;');
     // color: r — трава вместо листвы, g — укатанная земля, b — крупный шум
@@ -287,7 +339,7 @@ function buildForest(scene,R){
     strip(gra,4,c.s0).forEach((a,i)=>inst(c,gr[i],grassM,a,0,'thin'));
     if(window.PLAV)PLAV.imp(c,I);if(c.s0+CH===TRB)seed=2131426882}/* лес с дорогами тратит свои случайные числа: дальше всё растёт там же, где росло */
   TRL.fir={g:firL,m:needleM,tg:trG,tm:trunkM};ZEM.trees(scene,[...firL.map(g=>[g,needleM]),...trG.map(g=>[g,trunkM]),...bir.map(b=>[b[0],birchM]),...bir.map(b=>[b[1],leafM])])}
-function lodChunk(c,d){if(!ZEM.ground(c,d)&&c.lg){const f=d>(LEGKO?30:post.q?52:26);c.mesh.geometry.setDrawRange(f?c.lg[0]:0,c.lg[f?1:0])}const q=LEGKO&&post.q<2?0:post.q,L=q>1?46:q?26:LEGKO?12:0,I=q>1?ZEM.on?104:125:q?85:LEGKO?60:55,sh=d<(LEGKO?24:58);/* телефон: одно и то же на любой ступени качества, иначе лес переключался вместе с ней. «Полная» бывает только рукой: она полная и тут */
+function lodChunk(c,d){if(!ZEM.ground(c,d)&&c.lg){const f=d>(LEGKO?30:post.q?52:26);c.mesh.geometry.setDrawRange(f?c.lg[0]:0,c.lg[f?1:0])}const q=LEGKO&&post.q<2?0:post.q,L=q>1?46:q?26:LEGKO?12:0,I=q>1?ZEM.on?104:125:q?85:LEGKO?60:VST.les||55,sh=d<(LEGKO?24:VST.ten||58);/* телефон: одно и то же на любой ступени качества, иначе лес переключался вместе с ней. «Полная» бывает только рукой: она полная и тут */
   const T_=ZEM.shade(),cz=cam.position.z;c.sh=sh;for(const m of c.inst||[]){const k=m.lod;m.castShadow=m.sh&&sh&&!(T_&&m.tt>=0);if(!k)continue;
     if(k==='hi')m.visible=d<L;else if(k==='lo')m.visible=d>=L&&d<I;else if(k==='mid'){m.visible=d<I;const f=m.geometry.userData.far;if(f)m.geometry.index=d<(LEGKO?22:30)||!ZEM.on?m.fi:f}else if(k==='imp')m.visible=d>=I;else if(k==='near2'){m.visible=d<(q>1?90:q?55:30);const f=m.geometry.userData.far;if(f)m.geometry.index=d<26||!ZEM.on?m.fi:f}
     else if(k==='thin'){const on=ZEM.on/* выключенный zem.js рисует как раньше: так их сравнивают */,e=on?Math.max(0,m.z0-cz,cz-m.z1):d,u=m.geometry.userData;m.visible=e<(q>1?on?165:150:q?on?105:90:LEGKO?on?70:60:on?55:45);m.count=Math.ceil(m.full*(e<(on?36:26)?1:e<(on?70:60)?.6:.28)*(q>1?1:q?.6:LEGKO?.45:.3));if(u.mid)m.geometry.index=e<8||!on?m.fi:e<34?u.mid:u.far}}
@@ -331,8 +383,8 @@ void main(){vec3 d=normalize(p),k,Z=vec3(0.);if(ny>.001){Z=zima_(d);Z=mix(a,Z,sm
      k=mix(k,Z,ny);}else{float sm=dot(d,sd),D=smoothstep(.99984,.99988,sm)*cl*dk*mo;k=Z+(D>0.?vec3(.75,.82,.95)*D*(.55+.45*vn(d.xy*220.)):vec3(0.));}if(ny>.001)k=mix(k,les_(k,d),ny);
      k=mix(k,a,fg*smoothstep(.75,.1,d.y));
      gl_FragColor=vec4(k,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}`}));
-  sky.frustumCulled=false;sky.renderOrder=.5;scene.add(sky);
-  const sc=SCAN.env,eq=new THREE.DataTexture(Uint8Array.from(atob(sc.d),c=>c.charCodeAt(0)),sc.w,sc.h,THREE.RGBAFormat,THREE.UnsignedByteType);eq.encoding=THREE.RGBEEncoding;eq.minFilter=eq.magFilter=THREE.NearestFilter;eq.generateMipmaps=false;eq.flipY=true;eq.needsUpdate=true;
+  sky.frustumCulled=false;sky.renderOrder=VST.on?1.05:.5;/* на дешёвой ступени после земли: закрытое небо не считаем */scene.add(sky);
+  const sc=SCAN.env,eq=new THREE.DataTexture(RASP.bin(sc.d,Uint8Array),sc.w,sc.h,THREE.RGBAFormat,THREE.UnsignedByteType);eq.encoding=THREE.RGBEEncoding;eq.minFilter=eq.magFilter=THREE.NearestFilter;eq.generateMipmaps=false;eq.flipY=true;eq.needsUpdate=true;
   eq.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(eq).texture;pm.dispose();
   hemi=new THREE.HemisphereLight(0xc4d2dc,0x4a3f2a,.5);scene.add(hemi);
   sun=new THREE.DirectionalLight(0xffdfb0,1);sun.castShadow=true;sun.shadow.mapSize.set(LEGKO?1024:2048,LEGKO?1024:2048);const q=sun.shadow.camera;q.left=q.bottom=-42;q.right=q.top=42;q.near=1;q.far=150;sun.shadow.bias=-.0007;sun.shadow.normalBias=.10;sun.shadow.radius=3;scene.add(sun,sun.target);

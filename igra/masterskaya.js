@@ -2,10 +2,8 @@
 // Одна сетка и один материал на три пит-стопа: разные только краска стен, вывеска, ценники и мелочь (часть 1 занавески, 2 лёд, 3 обрезки моста). Стоит за забором и в стороне: проезд прежний.
 window.MAST=typeof SCAN==='undefined'||!SCAN.masterskaya?null:(()=>{
 const D=SCAN.masterskaya,T={},TXM={},V=[];let sd=17;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;// свой жребий, общий RND не трогаем
-const bin=(s,C)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new C(a.buffer)};
-for(const m of'de'){const t=TXM[m]=new THREE.Texture();t.encoding=THREE.sRGBEncoding;t.anisotropy=4;const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle=m==='d'?'#6b6258':'#120a04';x.fillRect(0,0,2,2);t.image=c;t.needsUpdate=true;
-  const im=new Image(),ok=()=>{t.image=im;t.needsUpdate=true;t.up_=1};im.src=`scan/${typeof LEGKO!=='undefined'&&LEGKO?'m/':''}masterskaya_${m}.jpg`;im.decode?im.decode().then(ok,()=>{im.onload=ok}):im.onload=ok}
-let tr=0;const send=()=>{const R=window.GAME&&GAME.R,t=R&&Object.values(TXM).find(t=>t.up_===1);if(t){t.up_=2;R.initTexture(t)}if(++tr<240&&Object.values(TXM).some(t=>t.up_!==2))setTimeout(send,200)};setTimeout(send,540);
+const bin=(s,C)=>RASP.bin(s,C);
+for(const m of'de'){const t=TXM[m]=new THREE.Texture();t.encoding=THREE.sRGBEncoding;t.anisotropy=4;KART.pozd(t,'masterskaya_'+m,{c:m==='d'?'#6b6258':'#120a04'})}/* до картинки ровный цвет или миниатюра, см. kart.js */
 
 // стены, наличники, ворота
 const TON=[null,['#6fc2ae','#fff6e4','#c8473c'],['#8fc4f2','#eef7ff','#5c97d6'],['#f0bd45','#4a4a4c','#a9adb2']];
