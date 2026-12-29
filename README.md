@@ -7,7 +7,7 @@
 **Нужен компьютер:** Windows или Mac, клавиатура, браузер Chrome или Edge.
 
 - **Играть в браузере:** https://karabin9001.github.io/bez-konca-i-kraya/
-- **Скачать:** архив `Bez-konca-i-kraya.zip`, 84 МБ: [Яндекс Диск](https://disk.yandex.ru/d/hdx5zPXO6yAykQ), [GitHub](https://github.com/karabin9001/bez-konca-i-kraya/releases/latest/download/Bez-konca-i-kraya.zip) или [Google Диск](https://drive.google.com/file/d/1ymtG_PtwHSyHeYU4tJLjCN04GrkoedPd/view?usp=sharing). Распакуй целиком и открой файл «Играть». Ни установка, ни интернет не нужны.
+- **Скачать:** архив `Bez-konca-i-kraya.zip`, 84 МБ: [Яндекс Диск](https://disk.yandex.ru/d/hdx5zPXO6yAykQ), [GitHub](https://github.com/karabin9001/bez-konca-i-kraya/releases/latest/download/Bez-konca-i-kraya.zip) или [Google Диск](https://drive.google.com/file/d/1VBOWUos1axk77K8jORLigi8xBSEKUi4l/view?usp=sharing). Распакуй целиком и открой файл «Играть». Ни установка, ни интернет не нужны.
 
 ## Управление
 
