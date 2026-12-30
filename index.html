@@ -68,9 +68,9 @@ footer{border-top:1.5px solid #c3cdd9;max-width:1120px;margin:0 auto;padding:26p
   <h1>Без конца<br>и края</h1>
   <div class="stolb">
     <nav class="znak" aria-label="Играть и скачать">
-      <a class="glav pk" id="igrat" href="igra/">Играть <span>в браузере</span></a>
-      <a class="pk" id="skachat" href="https://disk.yandex.ru/d/hdx5zPXO6yAykQ" target="_blank" rel="noopener">Скачать <span>84 МБ</span></a>
-      <button class="glav tel" id="otpravit" type="button">Отправить себе <span>ссылку</span></button>
+      <a class="glav pk" id="igrat" data-goatcounter-click="Играть в браузере" data-goatcounter-title="Играть в браузере" href="igra/">Играть <span>в браузере</span></a>
+      <a class="pk" id="skachat" data-goatcounter-click="Скачать, большая кнопка (Яндекс Диск)" data-goatcounter-title="Скачать, большая кнопка (Яндекс Диск)" href="https://disk.yandex.ru/d/hdx5zPXO6yAykQ" target="_blank" rel="noopener">Скачать <span>84 МБ</span></a>
+      <button class="glav tel" id="otpravit" data-goatcounter-click="Отправить себе ссылку" data-goatcounter-title="Отправить себе ссылку" type="button">Отправить себе <span>ссылку</span></button>
       <a class="tel" href="#rolik">Смотреть ролик <span>46 с</span></a>
       <p>Владивосток <span>9100 км</span></p>
     </nav>
@@ -84,7 +84,7 @@ footer{border-top:1.5px solid #c3cdd9;max-width:1120px;margin:0 auto;padding:26p
     <section id="zapusk" tabindex="-1">
       <h2>Как скачать и запустить</h2>
       <ol class="km">
-        <li><div><h3>Скачай архив</h3><p>Он лежит на <a href="https://disk.yandex.ru/d/hdx5zPXO6yAykQ" target="_blank" rel="noopener">Яндекс Диске</a>: открой и нажми «Скачать».<br>Запасные ссылки: <a href="https://github.com/karabin9001/bez-konca-i-kraya/releases/latest/download/Bez-konca-i-kraya.zip">GitHub</a>, <a href="https://drive.google.com/file/d/1VBOWUos1axk77K8jORLigi8xBSEKUi4l/view?usp=sharing" target="_blank" rel="noopener">Google Диск</a>.</p></div></li>
+        <li><div><h3>Скачай архив</h3><p>Он лежит на <a data-goatcounter-click="Скачать, ссылка на Яндекс Диск" data-goatcounter-title="Скачать, ссылка на Яндекс Диск" href="https://disk.yandex.ru/d/hdx5zPXO6yAykQ" target="_blank" rel="noopener">Яндекс Диске</a>: открой и нажми «Скачать».<br>Запасные ссылки: <a data-goatcounter-click="Скачать, ссылка на GitHub" data-goatcounter-title="Скачать, ссылка на GitHub" href="https://github.com/karabin9001/bez-konca-i-kraya/releases/latest/download/Bez-konca-i-kraya.zip">GitHub</a>, <a data-goatcounter-click="Скачать, ссылка на Google Диск" data-goatcounter-title="Скачать, ссылка на Google Диск" href="https://drive.google.com/file/d/1VBOWUos1axk77K8jORLigi8xBSEKUi4l/view?usp=sharing" target="_blank" rel="noopener">Google Диск</a>.</p></div></li>
         <li><div><h3>Распакуй архив целиком</h3><p>Windows: правой кнопкой по архиву, «Извлечь всё».<br>Mac: двойной щелчок по архиву. Safari распаковывает сам.</p></div></li>
         <li><div><h3>Открой файл «Играть»</h3><p>Он откроется в браузере. Лучше всего Chrome или Edge: правой кнопкой по файлу, «Открыть с помощью».</p></div></li>
         <li><div><h3>Нажми «Поехали»</h3><p>Игра прогреется и начнётся сама. Дальше держи W. Интернет больше не нужен, устанавливать ничего не надо.</p></div></li>
@@ -119,6 +119,7 @@ footer{border-top:1.5px solid #c3cdd9;max-width:1120px;margin:0 auto;padding:26p
   <p><b>Разработчик: Корепанов Иван</b></p>
   <p>Игра бесплатная. Играть, снимать видео и стримить можно, продавать нельзя: <a href="https://github.com/karabin9001/bez-konca-i-kraya/blob/main/LICENSE.md">условия</a>.</p>
   <p>Музыка, голоса и часть роликов сделаны с помощью ИИ. Сканы леса: Poly Haven. Кто ещё помог: <a href="igra/ЛИЦЕНЗИИ.txt">список</a>.</p>
+  <p>Посещения считает GoatCounter, без cookie.</p>
 </footer>
 <script>
 (()=>{const $=i=>document.getElementById(i),L=location,u=L.origin+L.pathname.replace(/index\.html$/,'');
@@ -127,7 +128,9 @@ $('skachat').addEventListener('click',()=>setTimeout(()=>{$('zapusk').scrollInto
 const skop=()=>{const t=document.createElement('textarea');t.value=u;t.readOnly=true;t.style.cssText='position:fixed;left:-999px;top:0;font-size:16px';document.body.append(t);t.select();t.setSelectionRange(0,u.length);let o=false;try{o=document.execCommand('copy')}catch(e){}t.remove();return o};
 const gotovo=o=>{const t=$('tabl');t.replaceChildren(o?'Ссылка скопирована. Вставь её в переписку с собой и открой на компьютере':'Набери на компьютере: ');if(!o){const b=document.createElement('b');b.textContent=$a;t.append(b)}};const $a=$('adres').textContent;
 $('otpravit').addEventListener('click',async()=>{if(navigator.share)try{await navigator.share({title:document.title,url:u});return}catch(e){if(e&&e.name==='AbortError')return}
-  let o=false;try{if(navigator.clipboard&&isSecureContext){await navigator.clipboard.writeText(u);o=true}}catch(e){}gotovo(o||skop())})})();
+  let o=false;try{if(navigator.clipboard&&isSecureContext){await navigator.clipboard.writeText(u);o=true}}catch(e){}gotovo(o||skop())});
+document.querySelector('#rolik video').addEventListener('play',()=>{const g=window.goatcounter;if(g&&g.count)g.count({path:'Смотреть ролик',title:'Смотреть ролик',event:true})},{once:true})})();
 </script>
+<script data-goatcounter="https://bez-konca.goatcounter.com/count" data-goatcounter-settings='{"path":"/"}' async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
